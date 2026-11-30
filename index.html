@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POPS — Look twice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;900&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a cheeky gag-gift brand that takes its joke seriously — short deadpan lines, FR + EN.
+   IDEA: the double-take. The logo's eye slit is the window: it opens on the hero photo, travels through "mode d'emploi", and closes on the footer.
+   PICTURE: campaign photos (chairlift, dock, job site, moto) and studio packshots of Tony, Gus and Max.
+   COLOUR and TYPE: Candy Pop — lemon, ketchup, cobalt, bubblegum, milk and liquorice; Unbounded + Inter Tight.
+   LAYOUT: stacked rounded "sheets" overlapping like cards; pinned hero zoom, scrubbed manifesto, sticky stacked product cards, pinned horizontal gallery, sticky footer reveal. */
+:root{color-scheme:light;--yel:#FFD60A;--red:#FF3D2E;--blue:#2B50FF;--pink:#FF9ECF;--milk:#FFF6EA;--ink:#161310;--w:1240px;--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.3,1.5,.5,1)}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-padding-top:96px}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--ink);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;z-index:200;pointer-events:none;opacity:.07;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+img{display:block;max-width:100%;height:auto}
+button{font:inherit;color:inherit}
+a{color:inherit}
+.wrap{max-width:var(--w);margin-inline:auto;padding-inline:max(5vw,18px)}
+.h{font-family:Unbounded,sans-serif;font-weight:900;letter-spacing:-.045em;line-height:.95;text-wrap:balance}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:14px;margin-bottom:16px}
+.kicker i{width:26px;height:10px;border-radius:99px;background:currentColor}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:999px;border:0;font-weight:800;font-size:16px;text-decoration:none;cursor:pointer;overflow:hidden;isolation:isolate;transition:transform .35s var(--spring)}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--fill,var(--ink));transform:translateY(101%);transition:transform .45s var(--ease)}
+.btn:hover::before{transform:none}
+.btn:active{transform:scale(.96,.92)}
+.btn:focus-visible,.icon-btn:focus-visible,.lang button:focus-visible,.bundle:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.btn-red{background:var(--red);color:var(--milk);--fill:var(--ink)}
+.btn-ink{background:var(--ink);color:var(--milk);--fill:var(--red)}
+.btn-milk{background:var(--milk);color:var(--ink);--fill:var(--yel)}
+.btn-line{background:transparent;box-shadow:inset 0 0 0 2.5px currentColor;--fill:var(--ink)}
+.btn-line:hover{color:var(--milk)}
+.btn .lbl{transition:transform .35s var(--ease)}
+.arrow{width:18px;height:18px;transition:transform .35s var(--ease)}
+.btn:hover .arrow{transform:translateX(4px)}
+
+/* split words */
+.sw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.sw>span{display:inline-block;will-change:transform}
+.js .split:not(.in) .sw>span{transform:translateY(105%)}
+.js .split .sw>span{transition:transform 1s cubic-bezier(.2,1,.3,1);transition-delay:calc(var(--i)*55ms)}
+.js .fade:not(.in){opacity:0;transform:translateY(30px)}
+.js .fade{transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+
+/* sheets: sections overlap like a stack of cards */
+.sheet{position:relative;border-radius:clamp(28px,4vw,48px) clamp(28px,4vw,48px) 0 0;margin-top:calc(-1*clamp(28px,4vw,48px));box-shadow:0 -24px 60px -20px rgba(22,19,16,.35)}
+.sec{padding-block:clamp(84px,11vw,150px)}
+main{position:relative;z-index:2;background:var(--milk)}
+
+/* ---------- logo ---------- */
+.logo{display:block;width:100%;height:auto;overflow:visible}
+.lg-l{fill:currentColor}.lg-s{fill:var(--slit,var(--milk))}.lg-p{fill:var(--pupil,var(--ink))}
+.logo .L,.logo .slit,.logo .slit2,.logo .pupils{transform-box:fill-box}
+.logo .L{transform-origin:50% 100%}
+.logo .slit,.logo .slit2{transform-origin:center}
+.logo .pupils{transition:transform .35s var(--spring)}
+.anim:not(.go) .L{opacity:0}
+.anim:not(.go) .slit{transform:scaleY(0)}
+.anim.go .L{animation:drop .9s cubic-bezier(.2,1,.4,1) both;animation-delay:calc(var(--i)*90ms)}
+.anim.go .slit{animation:open .5s .8s var(--spring) both}
+.anim.go .slit2,.blinky .slit2{animation:chatter 4.2s 1.7s infinite}
+@keyframes drop{0%{transform:translateY(-140%);opacity:0}30%{opacity:1}68%{transform:translateY(5%) scale(1.06,.88)}84%{transform:translateY(-2%) scale(.98,1.03)}100%{transform:none;opacity:1}}
+@keyframes open{0%{transform:scaleY(0)}70%{transform:scaleY(1.15)}100%{transform:scaleY(1)}}
+@keyframes chatter{0%,62%,100%{transform:scaleY(1)}65%{transform:scaleY(.2)}68%{transform:scaleY(1)}71%{transform:scaleY(.2)}74%{transform:scaleY(1)}77%{transform:scaleY(.2)}80%{transform:scaleY(1)}}
+
+/* ---------- intro ---------- */
+.intro{position:fixed;inset:0;z-index:300;background:var(--yel);display:grid;place-items:center;transition:clip-path 1s cubic-bezier(.7,0,.2,1);clip-path:inset(0 0 0 0)}
+.intro .logo{width:min(78vw,760px);color:var(--ink);--slit:var(--yel)}
+.intro.out{clip-path:inset(0 0 100% 0)}
+.intro .skip{position:absolute;bottom:24px;right:24px;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:none;font-weight:700;cursor:pointer}
+
+/* ---------- header: floating bar ---------- */
+.top{position:fixed;left:0;right:0;top:0;z-index:60;padding:12px max(3vw,12px)}
+.top.hide{transform:translateY(-120%)}
+.bar{max-width:1320px;margin-inline:auto;display:flex;align-items:center;gap:14px;min-height:62px;padding:8px 8px 8px 22px;border-radius:999px;background:color-mix(in srgb,var(--milk) 86%,transparent);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 10px 30px -12px rgba(22,19,16,.25),inset 0 0 0 1px rgba(22,19,16,.06)}
+.brand{width:108px;color:var(--ink);--slit:var(--milk);flex:none}
+.nav{display:none;gap:4px;margin-left:18px;font-weight:700;font-size:15px}
+.nav a{text-decoration:none;padding:10px 14px;border-radius:99px;transition:background .25s}
+.nav a:hover{background:rgba(22,19,16,.07)}
+.tools{margin-left:auto;display:flex;align-items:center;gap:8px}
+.lang{display:flex;border-radius:999px;box-shadow:inset 0 0 0 2px var(--ink);padding:3px}
+.lang button{min-height:38px;min-width:42px;border:0;border-radius:999px;background:none;font-weight:800;font-size:13px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--milk)}
+.icon-btn{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border-radius:999px;border:0;background:var(--ink);color:var(--milk);font-weight:800;font-size:14px;cursor:pointer}
+.icon-btn svg{width:18px;height:18px}
+.count{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--red);font-size:12px}
+.count.bump{animation:bump .5s var(--spring)}
+@keyframes bump{40%{transform:scale(1.5)}}
+@media(min-width:900px){.nav{display:flex}.brand{width:124px}}
+
+/* ---------- hero: clear, static ---------- */
+.hero{background:var(--yel);position:relative;z-index:1;padding:110px 0 clamp(70px,8vw,110px)}
+.hero-grid{display:grid;gap:clamp(26px,4vw,60px);align-items:center}
+.eyebrow{font-weight:800;font-size:14px;margin-bottom:14px}
+.hero h1{font-size:clamp(44px,11vw,64px)}
+@media(min-width:900px){.hero h1{font-size:clamp(56px,5.4vw,82px)}}
+.lede{font-size:clamp(17px,1.5vw,20px);font-weight:500;max-width:480px;margin-top:18px}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:26px}
+.btn.big{min-height:62px;padding:0 32px;font-size:17px}
+.from{font-weight:700}.from b{font-family:Unbounded,sans-serif;font-weight:900;font-size:24px;letter-spacing:-.03em}
+.hero .assure{margin-top:22px}
+.hero-pic{position:relative;border-radius:36px;overflow:hidden;aspect-ratio:1;box-shadow:0 40px 70px -40px rgba(22,19,16,.6)}
+.hero-pic>img{width:100%;height:100%;object-fit:cover}
+.hero-pic .badge{position:absolute;right:16px;top:16px;width:clamp(86px,9vw,120px);aspect-ratio:1}
+.hero-pic .badge svg{width:100%;height:100%}
+.hero-faces{position:absolute;left:14px;right:14px;bottom:14px;display:flex;flex-wrap:wrap;gap:8px}
+.hero-faces a{display:inline-flex;align-items:center;gap:8px;padding:5px 14px 5px 5px;border-radius:99px;background:var(--milk);color:var(--ink);text-decoration:none;font-weight:800;font-size:14px;min-height:44px;box-shadow:0 6px 16px -8px rgba(22,19,16,.5)}
+.hero-faces a:hover{background:#fff}
+.hero-faces span{width:34px;height:34px;border-radius:50%;overflow:hidden;background:var(--c)}
+.hero-faces img{width:100%;height:100%;object-fit:cover;transform:scale(1.9);transform-origin:50% 45%}
+@media(min-width:900px){.hero-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
+@media(max-width:899px){.hero{padding-top:96px}.hero-cta{flex-wrap:nowrap}.hero-cta .btn{flex:1 1 auto;padding:0 18px;white-space:nowrap;font-size:16px}.hero-cta .arrow{display:none}.from b{font-size:20px}.from{white-space:nowrap}}
+
+/* ---------- manifesto ---------- */
+.mani{background:var(--ink);color:var(--milk);z-index:2}
+.mani .big{font-family:Unbounded,sans-serif;font-weight:700;font-size:clamp(27px,4.3vw,62px);line-height:1.12;letter-spacing:-.035em;max-width:20ch}
+.mani .big .mw{opacity:.16;transition:opacity .25s linear}
+.mani .big .mw.lit{opacity:1}
+.ip{display:inline-block;width:2.1em;height:.92em;border-radius:999px;overflow:hidden;vertical-align:-.1em;margin-inline:.06em;transform:scale(.2);opacity:.2;transition:transform .7s var(--spring),opacity .4s}
+.ip.lit{transform:none;opacity:1}
+.ip img{width:100%;height:100%;object-fit:cover;transform:scale(2.2);transform-origin:50% 52%}
+.mani-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(40px,6vw,72px)}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:99px;box-shadow:inset 0 0 0 1.5px rgba(255,246,234,.3);font-weight:700;font-size:14px}
+.chip b{width:8px;height:8px;border-radius:50%;background:var(--yel)}
+
+/* ---------- gang: stacked sticky cards ---------- */
+.gang{background:var(--milk);z-index:3}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px 40px;margin-bottom:clamp(36px,5vw,64px)}
+.head h2,.sec h2{font-size:clamp(38px,6.2vw,88px)}
+.head p{max-width:380px;font-size:18px}
+.stack{display:grid;gap:22px}
+.pcard{position:relative;border-radius:36px;background:var(--bg);overflow:hidden;display:grid;transform-origin:50% 0}
+.pcard .dim{position:absolute;inset:0;background:var(--ink);opacity:0;pointer-events:none;z-index:3}
+.pic{position:relative;aspect-ratio:1;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+
+.num{position:absolute;left:22px;top:22px;z-index:2;font-family:Unbounded,sans-serif;font-weight:900;font-size:14px;background:var(--ink);color:var(--milk);border-radius:99px;padding:8px 14px}
+.pbody{padding:clamp(24px,3.4vw,48px);display:flex;flex-direction:column;gap:20px}
+.ptop{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700}
+.price{background:var(--ink);color:var(--milk);border-radius:99px;padding:9px 16px;font-weight:800;white-space:nowrap;font-size:17px}
+.pbody h3{font-family:Unbounded,sans-serif;font-weight:900;font-size:clamp(40px,5.4vw,84px);line-height:.9;letter-spacing:-.05em}
+.pbody .desc{font-size:clamp(16px,1.4vw,19px);max-width:440px}
+.traits{display:grid;border-top:2px solid rgba(22,19,16,.9)}
+.traits div{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1.5px solid rgba(22,19,16,.25);font-size:15px}
+.traits dt{font-weight:800}
+.traits dd{margin:0}
+.pbody .btn{align-self:flex-start;margin-top:auto}
+.add.done{background:var(--milk);color:var(--ink)}
+@media(min-width:900px){.stack{grid-template-columns:repeat(3,minmax(0,1fr))}.pbody h3{font-size:clamp(34px,3.2vw,46px)}}
+
+/* ---------- mode d'emploi: the slit travels ---------- */
+.how{background:var(--yel);z-index:4}
+.track{position:relative;margin-top:clamp(44px,6vw,80px)}
+.rail{position:absolute;left:28px;top:0;bottom:0;width:4px;border-radius:4px;background:rgba(22,19,16,.16)}
+.rail b{position:absolute;inset:0;background:var(--ink);border-radius:4px}
+.walker{position:absolute;left:0;top:0;z-index:2;width:60px;height:26px;border-radius:99px;background:var(--ink);display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 8px 18px -6px rgba(22,19,16,.5)}
+.walker i{width:8px;height:8px;border-radius:50%;background:var(--yel);animation:glance 2.4s infinite}
+@keyframes glance{0%,40%,100%{transform:none}50%,80%{transform:translateX(-5px)}}
+.steps{display:grid;gap:clamp(48px,8vh,90px);padding-left:84px}
+.step{opacity:1}
+.step.on{opacity:1;transform:none}
+.step span{font-weight:800;font-size:14px}
+.step h3{font-family:Unbounded,sans-serif;font-weight:900;font-size:clamp(28px,3.4vw,48px);letter-spacing:-.045em;line-height:.95;margin:8px 0 10px}
+.step p{max-width:420px;font-size:17px}
+@media(min-width:900px){
+  .rail{left:0;right:0;top:13px;bottom:auto;height:4px;width:auto}
+  .steps{grid-template-columns:repeat(3,minmax(0,1fr));padding:64px 0 0;gap:40px}
+}
+
+/* ---------- uses: pinned horizontal gallery ---------- */
+.uses{background:var(--ink);color:var(--milk);z-index:5;overflow:hidden}
+.uses .sec{padding-bottom:clamp(70px,9vw,120px)}
+.rail-x{display:flex;gap:18px;padding-inline:max(5vw,18px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:clamp(32px,5vw,56px)}
+.rail-x::-webkit-scrollbar{display:none}
+.panel{flex:none;width:min(80vw,460px);height:min(118vw,620px);border-radius:30px;overflow:hidden;position:relative;scroll-snap-align:center}
+.panel img{position:absolute;inset:0;width:118%;max-width:none;height:100%;object-fit:cover;left:-9%}
+.panel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,19,16,0) 50%,rgba(22,19,16,.78))}
+.ptag{position:absolute;left:18px;top:18px;z-index:2;border-radius:99px;padding:8px 14px;font-weight:800;font-size:14px;background:var(--c);color:var(--t,var(--ink))}
+.ptext{position:absolute;left:22px;right:22px;bottom:22px;z-index:2}
+.ptext h3{font-family:Unbounded,sans-serif;font-weight:900;font-size:clamp(34px,3.8vw,58px);letter-spacing:-.05em;line-height:.9}
+.ptext p{margin-top:10px;font-size:16px;max-width:320px;opacity:.9}
+.panel.end{background:var(--yel);color:var(--ink);display:flex;flex-direction:column;justify-content:space-between;padding:28px}
+.panel.end::after{display:none}
+.panel.end h3{font-family:Unbounded,sans-serif;font-weight:900;font-size:clamp(34px,3.4vw,52px);letter-spacing:-.05em;line-height:.92}
+.uses-nav{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+.uses-nav button{width:52px;height:52px;border-radius:50%;border:0;background:var(--milk);color:var(--ink);font-size:20px;font-weight:800;cursor:pointer}
+
+
+/* ---------- bundles ---------- */
+.bund{background:var(--blue);color:var(--milk);z-index:6}
+.bundles{display:grid;gap:16px;perspective:1200px}
+.bundle{position:relative;border-radius:30px;padding:28px;background:var(--milk);color:var(--ink);display:flex;flex-direction:column;gap:8px;min-height:300px;border:0;text-align:left;cursor:pointer;transform-style:preserve-3d;transition:transform .5s var(--ease),box-shadow .5s;box-shadow:0 30px 50px -30px rgba(0,0,0,.6)}
+.bundle .q{font-family:Unbounded,sans-serif;font-weight:900;font-size:22px;letter-spacing:-.03em}
+.bundle .p{font-family:Unbounded,sans-serif;font-weight:900;font-size:clamp(46px,5vw,64px);letter-spacing:-.05em;line-height:1;margin-top:auto;transform:translateZ(40px)}
+.bundle .s{font-weight:600;font-size:15px;opacity:.75}
+.bundle .tag{position:absolute;right:20px;top:20px;background:var(--red);color:var(--milk);border-radius:99px;padding:7px 13px;font-weight:800;font-size:13px;transform:translateZ(30px)}
+.bundle .go{margin-top:14px;display:inline-flex;align-items:center;gap:8px;font-weight:800}
+.bundle.hot{background:var(--yel)}
+.faces{display:flex;transform:translateZ(50px)}
+.faces span{width:64px;height:64px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 4px var(--bg,var(--milk));margin-right:-14px;background:var(--c)}
+.faces img{width:100%;height:100%;object-fit:cover;transform:scale(1.9);transform-origin:50% 45%}
+.note{margin-top:22px;font-size:14px;opacity:.75}
+@media(min-width:820px){.bundles{grid-template-columns:repeat(3,minmax(0,1fr))}.bundle.hot{transform:translateY(-18px)}}
+
+/* ---------- specs ---------- */
+.specs{background:var(--ink);color:var(--milk);z-index:7}
+.spec-wrap{display:grid;gap:28px;margin-top:clamp(36px,5vw,60px);align-items:center}
+.trio{position:relative;max-width:560px;margin-inline:auto}
+.trio::before{content:"";position:absolute;inset:12% 8% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(255,214,10,.55),rgba(255,214,10,0));filter:blur(10px)}
+.trio img{position:relative;filter:drop-shadow(0 40px 40px rgba(0,0,0,.6))}
+.callouts{display:grid;gap:14px}
+.co{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;padding:18px;border-radius:22px;background:rgba(255,246,234,.06);box-shadow:inset 0 0 0 1px rgba(255,246,234,.12)}
+.co .ico{width:44px;height:44px;border-radius:50%;background:var(--yel);color:var(--ink);display:grid;place-items:center}
+.co .ico svg{width:22px;height:22px}
+.co b{font-family:Unbounded,sans-serif;font-weight:700;font-size:17px;letter-spacing:-.02em;display:block}
+.co span{opacity:.72;font-size:15px}
+@media(min-width:900px){.spec-wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr)}.callouts{gap:22px}}
+
+/* ---------- reviews / faq / join ---------- */
+.rev{background:var(--pink);z-index:8}
+.rev-box{border-radius:32px;background:var(--milk);padding:clamp(26px,4vw,48px);display:grid;gap:20px;align-items:center;box-shadow:0 30px 60px -36px rgba(22,19,16,.5)}
+.rev-box h3{font-family:Unbounded,sans-serif;font-weight:900;font-size:clamp(22px,2.6vw,32px);letter-spacing:-.04em;line-height:1.05}
+.stars{display:flex;gap:4px}
+.stars svg{width:34px;height:34px}
+.stars path{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round;transition:fill .3s}
+.stars button{border:0;background:none;padding:2px;cursor:pointer;min-width:44px;min-height:44px;display:grid;place-items:center;transition:transform .3s var(--spring)}
+.stars button:hover{transform:scale(1.15) rotate(-8deg)}
+.stars button.on path{fill:var(--yel)}
+.ok{font-weight:800;min-height:24px;margin-top:10px}
+@media(min-width:900px){.rev-box{grid-template-columns:1.3fr 1fr}}
+.faq{background:var(--milk);z-index:9}
+.faq-grid{display:grid;gap:30px}
+.faq-list{border-top:2.5px solid var(--ink)}
+.faq-list details{border-bottom:2.5px solid var(--ink)}
+.faq-list summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;cursor:pointer;font-family:Unbounded,sans-serif;font-weight:900;font-size:clamp(17px,1.9vw,21px);letter-spacing:-.03em}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.pm{flex:none;width:40px;height:40px;border-radius:50%;background:var(--yel);position:relative;transition:transform .4s var(--spring),background .3s}
+.pm::before,.pm::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:3px;border-radius:3px;background:var(--ink);transform:translate(-50%,-50%)}
+.pm::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .35s}
+details[open] .pm{background:var(--red);transform:rotate(180deg)}
+details[open] .pm::after{transform:translate(-50%,-50%) rotate(0)}
+.faq-list .a{padding:0 0 24px;max-width:640px}
+@media(min-width:900px){.faq-grid{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:60px}.faq-grid .h-col{position:sticky;top:120px;align-self:start}.faq-grid h2{font-size:clamp(36px,4.2vw,58px)}}
+.join{background:var(--red);color:var(--milk);z-index:10;border-radius:clamp(28px,4vw,48px)}
+.join form{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px;max-width:580px}
+.join label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.join input[type=email]{flex:1 1 240px;min-height:58px;border-radius:999px;border:0;padding:0 24px;font:600 16px "Inter Tight",sans-serif;color:var(--ink);background:var(--milk)}
+.join input[type=email]:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.join-grid{display:grid;gap:30px;align-items:center}
+.join-art{display:flex;justify-content:center;gap:clamp(8px,1.4vw,16px)}
+.join-art span{width:clamp(70px,9vw,120px);aspect-ratio:.82;border-radius:999px;overflow:hidden;background:var(--c);box-shadow:0 0 0 4px var(--milk);transform:rotate(var(--r));transition:transform .5s var(--spring)}
+.join-art span:hover{transform:rotate(0) translateY(-10px)}
+.join-art img{width:100%;height:100%;object-fit:cover;transform:scale(1.5);transform-origin:50% 45%}
+.join-art span.q{display:grid;place-items:center;font-family:Unbounded,sans-serif;font-weight:900;font-size:clamp(28px,3vw,40px);color:var(--ink)}
+@media(min-width:900px){.join-grid{grid-template-columns:1.2fr 1fr}}
+
+/* ---------- footer reveal ---------- */
+footer{position:relative;z-index:1;background:var(--ink);color:var(--milk);padding-top:clamp(70px,9vw,120px)}
+.foot-logo{color:var(--milk);--slit:var(--ink);--pupil:var(--milk)}
+.foot-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:48px;padding-bottom:40px}
+.foot-cols h4{font-family:Unbounded,sans-serif;font-weight:900;font-size:15px;letter-spacing:-.02em;margin-bottom:12px}
+.foot-cols a{display:block;text-decoration:none;opacity:.78;padding:5px 0;transition:opacity .2s,transform .3s var(--ease)}
+.foot-cols a:hover{opacity:1;transform:translateX(4px)}
+.legal{border-top:1px solid rgba(255,246,234,.15);padding-block:22px 32px;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;font-size:14px;opacity:.75}
+.pay{display:flex;flex-wrap:wrap;gap:8px}
+.pay span{border:1.5px solid rgba(255,246,234,.4);border-radius:8px;padding:3px 10px;font-weight:700;font-size:12px}
+@media(min-width:900px){.foot-cols{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* ---------- cart, toast, cursor ---------- */
+.veil{position:fixed;inset:0;background:rgba(22,19,16,.5);z-index:80;opacity:0;pointer-events:none;transition:opacity .35s}
+.veil.on{opacity:1;pointer-events:auto}
+.cart{position:fixed;top:10px;right:10px;bottom:10px;z-index:90;width:min(430px,calc(100% - 20px));background:var(--milk);border-radius:28px;transform:translateX(110%);transition:transform .6s cubic-bezier(.7,0,.2,1);display:flex;flex-direction:column;overflow:hidden}
+.cart.on{transform:none}
+.cart header{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:2px solid var(--ink)}
+.cart h2{font-family:Unbounded,sans-serif;font-weight:900;font-size:24px;letter-spacing:-.04em}
+.close{width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:var(--milk);font-size:22px;cursor:pointer}
+.lines{flex:1;overflow:auto;padding:12px 22px}
+.line{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1.5px solid rgba(22,19,16,.12)}
+.line .th{width:58px;height:58px;border-radius:16px;overflow:hidden}
+.line .th img{width:100%;height:100%;object-fit:cover}
+.line b{font-weight:800}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:34px;height:34px;border-radius:50%;border:2px solid var(--ink);background:none;font-weight:800;cursor:pointer}
+.empty{padding:40px 0;text-align:center;font-weight:700}
+.sum{padding:18px 22px 22px;border-top:2px solid var(--ink);display:grid;gap:8px}
+.sum .r{display:flex;justify-content:space-between;font-weight:700}
+.sum .r.big{font-family:Unbounded,sans-serif;font-weight:900;font-size:22px;letter-spacing:-.03em}
+.sum .note2{font-size:13px;opacity:.7;min-height:18px}
+.fly{position:fixed;z-index:95;width:60px;height:60px;border-radius:50%;overflow:hidden;pointer-events:none;box-shadow:0 0 0 3px var(--ink)}
+.fly img{width:100%;height:100%;object-fit:cover}
+.toast{position:fixed;left:50%;bottom:22px;z-index:96;transform:translate(-50%,calc(100% + 40px));visibility:hidden;background:var(--ink);color:var(--milk);padding:14px 22px;border-radius:99px;font-weight:800;transition:transform .5s var(--spring);max-width:92vw;text-align:center}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+.cur{position:fixed;left:0;top:0;z-index:250;width:44px;height:18px;margin:-9px 0 0 -22px;border-radius:99px;background:var(--ink);pointer-events:none;display:none;align-items:center;justify-content:center;gap:7px;transition:width .35s var(--spring),height .35s var(--spring),margin .35s var(--spring),background .3s;box-shadow:0 0 0 2px var(--milk)}
+.cur i{width:6px;height:6px;border-radius:50%;background:var(--milk);transition:transform .3s}
+.cur.big{width:72px;height:30px;margin:-15px 0 0 -36px;background:var(--red)}
+.cur.big i{width:9px;height:9px}
+@media (pointer:fine){.cur{display:flex}}
+.noscroll{overflow:hidden}
+
+/* ---------- hero assurance ---------- */
+.assure{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px;width:100%;font-weight:700;font-size:14px}
+.assure li{display:inline-flex;align-items:center;gap:7px}
+.assure svg{width:18px;height:18px}
+
+@media(min-width:701px){.foot{row-gap:14px}}
+
+/* ---------- shop / product page ---------- */
+.shop{background:var(--milk);z-index:2}
+.shop-grid{display:grid;gap:clamp(28px,4vw,64px);align-items:start}
+.gal{display:grid;gap:12px}
+.gal-main{position:relative;border-radius:32px;overflow:hidden;aspect-ratio:1;background:var(--yel)}
+.gal-main img{width:100%;height:100%;object-fit:cover;transition:opacity .35s,transform .6s var(--ease)}
+.gal-main img.swap{opacity:0;transform:scale(1.04)}
+.thumbs{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.thumbs::-webkit-scrollbar{display:none}
+.thumbs button{flex:none;width:76px;height:76px;border-radius:18px;overflow:hidden;border:0;padding:0;cursor:pointer;box-shadow:0 0 0 2px transparent;transition:box-shadow .25s,transform .3s var(--spring);background:var(--c,#ddd)}
+.thumbs button:hover{transform:translateY(-3px)}
+.thumbs button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.buy{display:flex;flex-direction:column;gap:18px}
+.buy .kicker{margin-bottom:0}
+.buy-t{font-family:Unbounded,sans-serif;font-weight:900;font-size:clamp(36px,4.4vw,60px);letter-spacing:-.05em;line-height:.92}
+.buy-sub{font-size:17px;margin-top:-8px;opacity:.8}
+.buy-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px}
+#pNow{font-family:Unbounded,sans-serif;font-weight:900;font-size:clamp(30px,3vw,40px);letter-spacing:-.04em}
+#pWas{font-weight:700;opacity:.5;font-size:18px}
+.save{background:var(--red);color:var(--milk);border-radius:99px;padding:5px 12px;font-weight:800;font-size:13px}
+.save:empty{display:none}
+.bens{list-style:none;padding:0;display:grid;gap:10px}
+.bens li{display:flex;align-items:center;gap:12px;font-weight:600;font-size:16px}
+.bens svg{flex:none;width:36px;height:36px;padding:8px;border-radius:50%;background:var(--yel)}
+.opt-l{font-weight:800;font-size:15px;margin-bottom:10px}
+.opt-l .hint{font-weight:600;opacity:.6}
+.packs{display:grid;gap:8px}
+.pack{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:14px 16px;border-radius:20px;border:0;background:#fff;box-shadow:inset 0 0 0 2px rgba(22,19,16,.14);text-align:left;cursor:pointer;transition:box-shadow .25s,background .25s,transform .3s var(--spring)}
+.pack:hover{transform:translateY(-2px)}
+.pack[aria-checked=true]{box-shadow:inset 0 0 0 3px var(--ink);background:var(--yel)}
+.pack .dot{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--ink);display:grid;place-items:center}
+.pack[aria-checked=true] .dot::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--ink)}
+.pack b{font-weight:800;font-size:16px;display:block}
+.pack small{font-size:13px;opacity:.7}
+.pack .pp{text-align:right;font-weight:800;white-space:nowrap}
+.pack .pp s{display:block;font-weight:600;font-size:12px;opacity:.5}
+.pack .tg{position:absolute;right:14px;top:-10px;background:var(--red);color:var(--milk);border-radius:99px;padding:3px 10px;font-weight:800;font-size:11px}
+.pick{display:flex;flex-wrap:wrap;gap:10px}
+.pick button{display:inline-flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;border-radius:99px;border:0;background:#fff;box-shadow:inset 0 0 0 2px rgba(22,19,16,.14);font-weight:700;cursor:pointer;min-height:52px;transition:box-shadow .25s,transform .3s var(--spring)}
+.pick button span.f{width:40px;height:40px;border-radius:50%;overflow:hidden;background:var(--c)}
+.pick button img{width:100%;height:100%;object-fit:cover;transform:scale(1.9);transform-origin:50% 45%}
+.pick button[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--ink)}
+.pick button:disabled{cursor:default}
+.pick .n{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--milk);font-size:11px}
+.pick .n:empty{display:none}
+.atc{width:100%;min-height:62px;font-size:17px}
+.eta{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;margin-top:-6px}
+.eta::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:#1DB954;box-shadow:0 0 0 4px rgba(29,185,84,.2)}
+.trust{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.trust li{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:12px 6px;border-radius:16px;background:#fff;font-weight:700;font-size:12.5px;line-height:1.25}
+.trust svg{width:22px;height:22px}
+.acc{border-top:2px solid var(--ink)}
+.acc details{border-bottom:1.5px solid rgba(22,19,16,.25)}
+.acc summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;cursor:pointer;font-weight:800}
+.acc summary::-webkit-details-marker{display:none}
+.acc .pm{width:30px;height:30px}
+.acc p{padding-bottom:16px;font-size:15px}
+@media(min-width:960px){.shop-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.gal{position:sticky;top:100px}}
+
+/* ---------- problem + before/after ---------- */
+.prob{background:var(--yel);z-index:3}
+.prob-grid{display:grid;gap:clamp(30px,5vw,70px);align-items:center}
+.prob h2{font-size:clamp(34px,4.6vw,64px)}
+.pains{list-style:none;padding:0;display:grid;gap:12px;margin:28px 0 22px}
+.pains li{display:flex;align-items:center;gap:14px;font-weight:700;font-size:clamp(16px,1.5vw,19px)}
+.pains svg{flex:none;width:34px;height:34px;padding:8px;border-radius:50%;background:var(--ink);color:var(--yel)}
+.prob-p{font-size:17px;margin-bottom:22px}
+.ba{position:relative;aspect-ratio:1;border-radius:32px;overflow:hidden;box-shadow:0 40px 60px -36px rgba(22,19,16,.6);--x:50%;touch-action:pan-y}
+.ba>img,.ba-b img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba-b{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.ba-l{position:absolute;top:16px;z-index:2;background:var(--ink);color:var(--milk);border-radius:99px;padding:7px 14px;font-weight:800;font-size:13px}
+.ba-l.l{left:16px}.ba-l.r{right:16px;background:var(--red)}
+.ba-h{position:absolute;top:0;bottom:0;left:var(--x);width:4px;margin-left:-2px;background:var(--milk);z-index:2;pointer-events:none}
+.ba-h::before{content:"";position:absolute;left:50%;top:50%;width:64px;height:28px;margin:-14px 0 0 -32px;border-radius:99px;background:var(--ink);box-shadow:0 0 0 3px var(--milk)}
+.ba-h i{position:absolute;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--milk);z-index:1}
+.ba-h i:first-child{left:-11px}.ba-h i:last-child{left:7px}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;z-index:3}
+.ba input:focus-visible+.x,.ba:focus-within{outline:3px solid var(--ink);outline-offset:4px}
+@media(min-width:900px){.prob-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+
+/* ---------- compare ---------- */
+.cmp{background:var(--blue);color:var(--milk);z-index:6}
+.cmp-box{border-radius:30px;background:var(--milk);color:var(--ink);padding:clamp(8px,2vw,22px);overflow:hidden}
+.cmp-t{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed}
+.cmp-t th,.cmp-t td{padding:14px 8px;text-align:center;border-bottom:1.5px solid rgba(22,19,16,.12);font-size:15px}
+.cmp-t tr:last-child th,.cmp-t tr:last-child td{border-bottom:0}
+.cmp-t thead th{font-weight:800;font-size:13px;vertical-align:bottom;line-height:1.2}
+.cmp-t tbody th{text-align:left;font-weight:700;width:42%}
+.cmp-t thead th:first-child{width:42%}
+.cmp-t .us{background:var(--yel)}
+.cmp-t thead .us{border-radius:20px 20px 0 0}
+.cmp-t tbody tr:last-child .us{border-radius:0 0 20px 20px}
+.us-h{font-family:Unbounded,sans-serif;font-weight:900;font-size:16px}
+.yes,.no,.mid{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;font-weight:900}
+.yes{background:var(--ink);color:var(--yel)}
+.no{background:rgba(22,19,16,.08);color:rgba(22,19,16,.45)}
+.mid{background:rgba(22,19,16,.08);color:rgba(22,19,16,.6)}
+.cmp-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:28px}
+.price-from{font-weight:700}.price-from b{font-family:Unbounded,sans-serif;font-weight:900;font-size:22px}
+@media(max-width:600px){.cmp-t th,.cmp-t td{padding:12px 4px;font-size:13.5px}.cmp-t thead th{font-size:11.5px}.yes,.no,.mid{width:26px;height:26px}}
+
+/* ---------- about ---------- */
+.about{background:var(--milk);z-index:8}
+.about-grid{display:grid;gap:clamp(30px,5vw,70px);align-items:center}
+.f-card{aspect-ratio:4/5;border-radius:32px;background:var(--yel);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:28px;text-align:center;max-width:460px;margin-inline:auto}
+.f-slit{width:62%;aspect-ratio:3.2;border-radius:999px;background:var(--ink);display:flex;align-items:center;justify-content:center;gap:16%}
+.f-slit i{width:14%;aspect-ratio:1;border-radius:50%;background:var(--milk);animation:glance 3s infinite}
+.f-note{font-weight:700;font-size:14px;opacity:.7;max-width:240px}
+.ab-p{font-size:clamp(17px,1.5vw,19px);margin-top:18px;max-width:560px}
+.engage{list-style:none;padding:0;display:grid;gap:10px;margin-top:28px}
+.engage li{padding:16px 18px;border-radius:20px;background:#fff;display:grid;gap:2px}
+.engage b{font-family:Unbounded,sans-serif;font-weight:700;font-size:16px;letter-spacing:-.02em}
+.engage span{font-size:15px;opacity:.75}
+@media(min-width:900px){.about-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}}
+
+/* ---------- guarantee ---------- */
+.guar{display:grid;gap:20px;align-items:center;justify-items:start;margin-bottom:clamp(70px,9vw,120px);padding:clamp(24px,3vw,40px);border-radius:32px;background:var(--ink);color:var(--milk)}
+.wrap.guar{max-width:calc(var(--w) - 2*max(5vw,18px))}
+.seal{width:120px;aspect-ratio:1}
+.seal svg{width:100%;height:100%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.guar h3{font-family:Unbounded,sans-serif;font-weight:900;font-size:clamp(24px,2.6vw,34px);letter-spacing:-.04em;line-height:1}
+.guar p{opacity:.8;margin-top:8px;max-width:520px}
+@media(min-width:900px){.guar{grid-template-columns:auto minmax(0,1fr) auto;gap:32px}}
+
+/* ---------- join consent, legal ---------- */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.join .consent{position:static;width:100%;height:auto;overflow:visible;clip:auto;display:flex;gap:10px;align-items:flex-start;font-size:14px;cursor:pointer}
+.consent input{flex:none;width:20px;height:20px;margin-top:1px;accent-color:var(--ink)}
+.legal-links{display:flex;flex-wrap:wrap;gap:8px 22px;padding-bottom:18px;font-size:14px}
+.legal-links a{text-decoration:none;opacity:.7}.legal-links a:hover{opacity:1}
+
+/* ---------- sticky buy bar ---------- */
+.sbar{position:fixed;left:10px;right:10px;bottom:10px;z-index:70;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 8px;border-radius:999px;background:color-mix(in srgb,var(--milk) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 14px 34px -12px rgba(22,19,16,.45),inset 0 0 0 1px rgba(22,19,16,.08);transform:translateY(140%);transition:transform .55s var(--ease);max-width:560px;margin-inline:auto}
+.sbar.on{transform:none}
+.sbar img{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:none}
+.sbar div{flex:1;display:grid;line-height:1.2}
+.sbar b{font-weight:800;font-size:14px}
+.sbar span{font-weight:700;font-size:14px;opacity:.75}
+.sbar .btn{min-height:46px;padding:0 20px}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .split .sw>span,.js .fade{transform:none!important;opacity:1!important}
+  .anim .L{opacity:1!important}.anim .slit{transform:none!important}
+  .intro,.cur{display:none!important}
+  .seal .ring{animation:none}
+  .sbar{transition:none}
+  .mani .big .mw,.ip{opacity:1;transform:none}
+  .step{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="bar">
+    <a href="#hero" class="brand blinky" aria-label="POPS — accueil" data-go><svg class="logo" viewBox="-10 102 3420 846" role="img" aria-label="POPS"><path class="L lg-l" style="--i:0" d="M497.0 150.0Q599.0 150.0 671.5 183.5Q744.0 217.0 782.0 278.5Q820.0 340.0 820.0 423.0Q820.0 506.0 782.0 567.5Q744.0 629.0 671.5 662.5Q599.0 696.0 497.0 696.0H180.0V495.0H480.0Q518.0 495.0 539.0 476.0Q560.0 457.0 560.0 423.0Q560.0 388.0 539.0 369.5Q518.0 351.0 480.0 351.0H202.0L318.0 235.0V900.0H60.0V150.0Z"/><g class="L" style="--i:1"><path class="lg-l" d="M1285.0 918.0Q1148.0 918.0 1045.5 869.0Q943.0 820.0 886.0 731.5Q829.0 643.0 829.0 525.0Q829.0 407.0 886.0 318.5Q943.0 230.0 1045.5 181.0Q1148.0 132.0 1285.0 132.0Q1422.0 132.0 1524.5 181.0Q1627.0 230.0 1684.0 318.5Q1741.0 407.0 1741.0 525.0Q1741.0 643.0 1684.0 731.5Q1627.0 820.0 1524.5 869.0Q1422.0 918.0 1285.0 918.0ZM1285.0 688.0Q1346.0 688.0 1390.0 668.5Q1434.0 649.0 1457.5 612.5Q1481.0 576.0 1481.0 525.0Q1481.0 474.0 1457.5 437.5Q1434.0 401.0 1390.0 381.5Q1346.0 362.0 1285.0 362.0Q1224.0 362.0 1180.0 381.5Q1136.0 401.0 1112.5 437.5Q1089.0 474.0 1089.0 525.0Q1089.0 576.0 1112.5 612.5Q1136.0 649.0 1180.0 668.5Q1224.0 688.0 1285.0 688.0Z"/><rect class="lg-l" x="1087.0" y="360.0" width="396.0" height="330.0"/><g class="slit"><g class="slit2"><rect class="lg-s" x="984.0" y="442.5" width="601.9" height="165.1" rx="82.5"/><g class="pupils"><circle class="lg-p" cx="1321.1" cy="525.0" r="44.6"/><circle class="lg-p" cx="1483.6" cy="525.0" r="44.6"/></g></g></g></g><path class="L lg-l" style="--i:2" d="M2230.0 150.0Q2332.0 150.0 2404.5 183.5Q2477.0 217.0 2515.0 278.5Q2553.0 340.0 2553.0 423.0Q2553.0 506.0 2515.0 567.5Q2477.0 629.0 2404.5 662.5Q2332.0 696.0 2230.0 696.0H1913.0V495.0H2213.0Q2251.0 495.0 2272.0 476.0Q2293.0 457.0 2293.0 423.0Q2293.0 388.0 2272.0 369.5Q2251.0 351.0 2213.0 351.0H1935.0L2051.0 235.0V900.0H1793.0V150.0Z"/><path class="L lg-l" style="--i:3" d="M2565.0 653.0H2827.0Q2831.0 675.0 2850.0 690.5Q2869.0 706.0 2902.0 714.5Q2935.0 723.0 2981.0 723.0Q3041.0 723.0 3074.5 711.0Q3108.0 699.0 3108.0 672.0Q3108.0 654.0 3089.0 641.5Q3070.0 629.0 3011.0 625.0L2887.0 617.0Q2718.0 606.0 2643.0 545.0Q2568.0 484.0 2568.0 384.0Q2568.0 300.0 2616.0 244.0Q2664.0 188.0 2750.5 160.0Q2837.0 132.0 2953.0 132.0Q3066.0 132.0 3153.5 163.5Q3241.0 195.0 3292.5 252.0Q3344.0 309.0 3349.0 385.0H3087.0Q3084.0 367.0 3067.5 354.0Q3051.0 341.0 3021.0 334.0Q2991.0 327.0 2948.0 327.0Q2893.0 327.0 2861.5 338.0Q2830.0 349.0 2830.0 374.0Q2830.0 391.0 2848.5 403.0Q2867.0 415.0 2920.0 419.0L3060.0 428.0Q3170.0 435.0 3238.0 460.5Q3306.0 486.0 3337.5 531.0Q3369.0 576.0 3369.0 642.0Q3369.0 725.0 3320.0 787.0Q3271.0 849.0 3182.5 883.5Q3094.0 918.0 2976.0 918.0Q2854.0 918.0 2762.0 885.0Q2670.0 852.0 2618.5 792.0Q2567.0 732.0 2565.0 653.0Z"/></svg></a>
+    <nav class="nav" aria-label="Navigation">
+      <a href="#shop" data-go data-i18n="nav0">Boutique</a>
+      <a href="#gang" data-go data-i18n="nav1">Le gang</a>
+      <a href="#how" data-go data-i18n="nav2">Mode d'emploi</a>
+            <a href="#faq" data-go data-i18n="nav3">FAQ</a>
+    </nav>
+    <div class="tools">
+      <div class="lang" role="group" aria-label="Langue / Language">
+        <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button class="icon-btn" type="button" id="openCart" aria-label="Panier">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9L5 8Zm4 0V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>
+        <span class="count" id="count">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow" data-i18n="eyebrow">Cagoule de ski imprimée · 3 têtes au choix</p>
+      <h1 class="h" id="h1" data-i18n="h1">Ils vont se retourner.</h1>
+      <p class="lede" data-i18n="lede">La cagoule de ski imprimée tête de papy. Chaude, respirante, elle passe sous le casque — et personne ne regarde qu'une fois.</p>
+      <div class="hero-cta"><a class="btn btn-red big" href="#shop" data-go><span data-i18n="cta1">Choisir mon papy</span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span class="from"><span data-i18n="from">dès</span> <b data-price="one">27,90 €</b></span></div>
+      <ul class="assure"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v10H3zM14 9h4l3 3.5V16h-7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><circle cx="7" cy="17.5" r="1.8" fill="currentColor"/><circle cx="17" cy="17.5" r="1.8" fill="currentColor"/></svg><span data-i18n="as1">Livraison suivie</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="as2">30 jours pour changer d'avis</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span data-i18n="as3">Paiement sécurisé</span></li></ul>
+    </div>
+    <div class="hero-pic">
+      <img src="img/ski.webp" alt="Trois amis sur un télésiège avec les cagoules POPS Toothless Tony, Grumpy Gus et Mustache Max" width="1000" height="1000" fetchpriority="high">
+      <div class="badge" id="badge" aria-hidden="true">
+      <svg viewBox="0 0 200 200"><defs><path id="ring" d="M100 100m-74 0a74 74 0 1 1 148 0a74 74 0 1 1-148 0"/></defs>
+        <circle cx="100" cy="100" r="98" fill="#FF3D2E"/><circle cx="100" cy="100" r="54" fill="#FFF6EA"/>
+        <text font-family="Unbounded" font-weight="900" font-size="17" fill="#FFF6EA"><textPath href="#ring" id="badgeText" textLength="462" lengthAdjust="spacing">REGARDE DEUX FOIS · LOOK TWICE · </textPath></text>
+        <rect x="62" y="86" width="76" height="28" rx="14" fill="#161310"/><circle cx="90" cy="100" r="6" fill="#FFF6EA"/><circle cx="114" cy="100" r="6" fill="#FFF6EA"/></svg>
+    </div>
+      <div class="hero-faces">
+        <a href="#shop" data-go data-face="tony"><span style="--c:#FED400"><img src="img/p-tony.webp" alt=""></span>Tony</a>
+        <a href="#shop" data-go data-face="gus"><span style="--c:#FC8BCA"><img src="img/p-gus.webp" alt=""></span>Gus</a>
+        <a href="#shop" data-go data-face="max"><span style="--c:#FA2323"><img src="img/p-max.webp" alt=""></span>Max</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sheet shop" id="shop">
+  <div class="wrap sec shop-grid">
+    <div class="gal">
+      <div class="gal-main" id="galMain"><img id="galImg" src="img/p-tony.webp" alt="Cagoule POPS Toothless Tony sur buste" width="1000" height="1000"></div>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+    <div class="buy" id="buy">
+      <span class="kicker"><i></i><span data-i18n="kshop">La boutique</span></span>
+      <h2 class="buy-t" data-i18n="ptitle">La cagoule POPS</h2>
+      <p class="buy-sub" data-i18n="psub">Cagoule de ski imprimée tête de papy · taille unique adulte</p>
+      <div class="buy-price"><span id="pNow">27,90 €</span><s id="pWas"></s><span class="save" id="pSave"></span></div>
+      <ul class="bens">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c2.6-4 5.6-6 9-6s6.4 2 9 6c-2.6 4-5.6 6-9 6s-6.4-2-9-6Z" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/></svg><span data-i18n="be1">Tout le télésiège se retourne</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8c3 2 5 2 8 0s5-2 8 0M4 13c3 2 5 2 8 0s5-2 8 0M4 18c3 2 5 2 8 0s5-2 8 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span data-i18n="be2">Chaude et respirante, toute la journée</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14a8 8 0 0 1 16 0v2H4v-2Zm2 2v3h12v-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><span data-i18n="be3">Passe sous le casque et les lunettes</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-1.5-3-5-3.5-5-1.2C7 7 9.5 7 12 7Zm0 0c1.5-3 5-3.5 5-1.2C17 7 14.5 7 12 7Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span data-i18n="be4">Le cadeau dont on parle encore à Pâques</span></li>
+      </ul>
+      <div class="opt"><p class="opt-l" id="lblPack" data-i18n="optQty">Ta formule</p><div class="packs" id="packs" role="radiogroup" aria-labelledby="lblPack"></div></div>
+      <div class="opt"><p class="opt-l"><span id="lblFace" data-i18n="optFace">Ta tête</span> <span class="hint" id="faceHint"></span></p><div class="pick" id="pick" role="group" aria-labelledby="lblFace"></div></div>
+      <button class="btn btn-red atc" id="atc" type="button"><span class="lbl" id="atcLbl">Ajouter au panier</span></button>
+      <p class="eta" id="eta"></p>
+      <ul class="trust">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="tr1">Retour gratuit 30 jours</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span data-i18n="tr2">Paiement sécurisé</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v10H3zM14 9h4l3 3.5V16h-7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><circle cx="7" cy="17.5" r="1.8" fill="currentColor"/><circle cx="17" cy="17.5" r="1.8" fill="currentColor"/></svg><span data-i18n="tr3">Livraison suivie</span></li>
+      </ul>
+      <div class="acc">
+        <details><summary><span data-i18n="ac1">Détails du produit</span><span class="pm" aria-hidden="true"></span></summary><p data-i18n="ac1p">Cagoule intégrale en tissu stretch fin, imprimée tout autour. Une seule pièce qui couvre la tête, le visage et le cou, avec une fente horizontale pour les yeux. Taille unique adulte.</p></details>
+        <details><summary><span data-i18n="ac2">Livraison et retours</span><span class="pm" aria-hidden="true"></span></summary><p data-i18n="ac2p">Livraison suivie en France, Belgique, Suisse, au Canada et aux États-Unis. Le délai exact s'affiche avant le paiement. Tu as 30 jours pour changer d'avis.</p></details>
+        <details><summary><span data-i18n="ac3">Entretien</span><span class="pm" aria-hidden="true"></span></summary><p data-i18n="ac3p">Lavage à la main à l'eau froide, séchage à plat, loin d'une source de chaleur pour garder l'impression intacte.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sheet prob" id="prob">
+  <div class="wrap sec prob-grid">
+    <div>
+      <span class="kicker fade"><i></i><span data-i18n="kprob">Le problème</span></span>
+      <h2 class="h split" data-i18n="h2p">Une cagoule noire, personne ne la regarde.</h2>
+      <ul class="pains">
+        <li class="fade"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span data-i18n="pa1">Sur le télésiège, tout le monde a la même tête.</span></li>
+        <li class="fade" style="--d:.08s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span data-i18n="pa2">Les photos de groupe se ressemblent toutes.</span></li>
+        <li class="fade" style="--d:.16s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span data-i18n="pa3">Le cadeau de Noël finit au fond d'un tiroir.</span></li>
+      </ul>
+      <p class="fade prob-p" data-i18n="probp">POPS règle les trois. Fais glisser pour voir la différence.</p>
+      <a class="btn btn-ink fade" href="#shop" data-go><span data-i18n="ctaShop">Je veux mon papy</span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div class="ba fade" id="ba">
+      <img src="img/ski.webp" alt="Après : les trois amis en cagoules POPS" width="1000" height="1000" loading="lazy">
+      <div class="ba-b" id="baB"><img src="img/before.webp" alt="Avant : les trois amis en cagoules noires classiques" width="1000" height="1000" loading="lazy"></div>
+      <span class="ba-l l" data-i18n="before">Avant</span><span class="ba-l r" data-i18n="after">Avec POPS</span>
+      <span class="ba-h" id="baH" aria-hidden="true"><i></i><i></i></span>
+      <input type="range" min="0" max="100" value="50" id="baR" aria-label="Comparer avant et après">
+    </div>
+  </div>
+</section>
+
+<section class="sheet gang" id="gang">
+  <div class="wrap sec">
+    <div class="head">
+      <div><span class="kicker fade"><i></i><span data-i18n="k2">Le gang</span></span><h2 class="h split" data-i18n="h2b">Choisis ton papy.</h2></div>
+      <p class="fade" data-i18n="gangp">Trois têtes, trois caractères. Même cagoule, même taille, même effet garanti au premier virage.</p>
+    </div>
+    <div class="stack" id="stack"></div>
+  </div>
+</section>
+
+<section class="sheet how" id="how">
+  <div class="wrap sec">
+    <span class="kicker fade"><i></i><span data-i18n="k1">Mode d'emploi</span></span>
+    <h2 class="h split" data-i18n="h2a">Trois secondes pour l'enfiler.</h2>
+    <div class="track" id="track">
+      <div class="rail" id="rail"><b></b></div>
+            <div class="steps">
+        <div class="step"><span data-i18n="s1n">Étape un</span><h3 data-i18n="s1t">Enfile ton papy</h3><p data-i18n="s1p">Elle se met comme une cagoule normale. La fente tombe pile devant les yeux.</p></div>
+        <div class="step"><span data-i18n="s2n">Étape deux</span><h3 data-i18n="s2t">Sors comme si de rien n'était</h3><p data-i18n="s2p">Casque, lunettes, file d'attente. Reste très sérieux, c'est important.</p></div>
+        <div class="step"><span data-i18n="s3n">Étape trois</span><h3 data-i18n="s3t">Compte les doubles regards</h3><p data-i18n="s3p">Le perchman, ta mère, le moniteur. Personne ne regarde qu'une fois.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sheet uses" id="uses">
+  <div class="pinbox" id="pinbox">
+    <div class="wrap sec" style="padding-bottom:0">
+      <div class="head" style="margin-bottom:0">
+        <div><span class="kicker fade" style="color:var(--yel)"><i></i><span data-i18n="k4">Partout où il fait froid</span></span><h2 class="h split" data-i18n="h2c">Pas que pour le ski.</h2></div>
+        <p class="fade" data-i18n="usesp">Télésiège, ponton, chantier, feu rouge. Partout où il fait froid, il y a quelqu'un à faire se retourner.</p>
+      </div>
+    </div>
+    <div class="rail-x" id="railx">
+      <article class="panel"><img src="img/ski.webp" alt="Télésiège avec les cagoules POPS" loading="lazy" style="object-position:50% 30%"><span class="ptag" style="--c:var(--yel)" data-i18n="u1">Ski</span><div class="ptext"><h3 data-i18n="u1t">Le télésiège.</h3><p data-i18n="u1p">Il n'a jamais été aussi silencieux.</p></div></article>
+      <article class="panel"><img src="img/peche.webp" alt="Trois amis qui pêchent sur un ponton avec les cagoules POPS" loading="lazy"><span class="ptag" style="--c:var(--pink)" data-i18n="u2">Pêche</span><div class="ptext"><h3 data-i18n="u2t">Le ponton.</h3><p data-i18n="u2p">Les poissons ne se retournent pas. Les voisins de barque, si.</p></div></article>
+      <article class="panel"><img src="img/chantier.webp" alt="Pause café sur un chantier avec les cagoules POPS" loading="lazy"><span class="ptag" style="--c:var(--red);--t:var(--milk)" data-i18n="u3">Chantier</span><div class="ptext"><h3 data-i18n="u3t">La pause café.</h3><p data-i18n="u3p">Le chef demande qui est le nouveau. Depuis trois jours.</p></div></article>
+      <article class="panel"><img src="img/moto.webp" alt="Motard en cagoule Mustache Max, une passante se retourne" loading="lazy" style="object-position:40% 50%"><span class="ptag" style="--c:var(--blue);--t:var(--milk)" data-i18n="u4">Moto</span><div class="ptext"><h3 data-i18n="u4t">Le feu rouge.</h3><p data-i18n="u4p">Visière levée, tout le monde voit tout.</p></div></article>
+      <div class="panel end"><h3 data-i18n="endt">Et toi, c'est où ?</h3><div><p style="margin-bottom:18px;font-weight:600" data-i18n="endp">Envoie-nous ta photo, les meilleures finissent ici.</p><a class="btn btn-ink" href="#shop" data-go data-i18n="endb">Choisir mon papy</a></div></div>
+    </div>
+    <div class="wrap uses-nav"><button type="button" id="prevU" aria-label="Précédent">←</button><button type="button" id="nextU" aria-label="Suivant">→</button></div>
+    <div style="height:clamp(70px,9vw,120px)"></div>
+  </div>
+</section>
+
+<section class="sheet cmp" id="compare">
+  <div class="wrap sec">
+    <div class="head">
+      <div><span class="kicker fade"><i></i><span data-i18n="kcmp">Comparatif</span></span><h2 class="h split" data-i18n="h2cmp">POPS contre le reste du rayon.</h2></div>
+      <p class="fade" data-i18n="cmpp">Une vraie cagoule de ski d'un côté, un vrai gag de l'autre. POPS est la seule à faire les deux.</p>
+    </div>
+    <div class="cmp-box fade">
+      <table class="cmp-t">
+        <thead><tr><th></th><th class="us"><span class="us-h">POPS</span></th><th data-i18n="cmpA">Cagoule noire</th><th data-i18n="cmpB">Masque de déguisement</th></tr></thead>
+        <tbody><tr><th scope="row" data-i18n="c1"></th><td class="us"><span class="yes" aria-label="oui">✓</span></td><td><span class="no" aria-label="non">✕</span></td><td><span class="yes" aria-label="oui">✓</span></td></tr><tr><th scope="row" data-i18n="c2"></th><td class="us"><span class="yes" aria-label="oui">✓</span></td><td><span class="yes" aria-label="oui">✓</span></td><td><span class="no" aria-label="non">✕</span></td></tr><tr><th scope="row" data-i18n="c3"></th><td class="us"><span class="yes" aria-label="oui">✓</span></td><td><span class="yes" aria-label="oui">✓</span></td><td><span class="no" aria-label="non">✕</span></td></tr><tr><th scope="row" data-i18n="c4"></th><td class="us"><span class="yes" aria-label="oui">✓</span></td><td><span class="yes" aria-label="oui">✓</span></td><td><span class="mid" aria-label="partiel">~</span></td></tr><tr><th scope="row" data-i18n="c5"></th><td class="us"><span class="yes" aria-label="oui">✓</span></td><td><span class="no" aria-label="non">✕</span></td><td><span class="mid" aria-label="partiel">~</span></td></tr><tr><th scope="row" data-i18n="c6"></th><td class="us"><span class="yes" aria-label="oui">✓</span></td><td><span class="yes" aria-label="oui">✓</span></td><td><span class="no" aria-label="non">✕</span></td></tr></tbody>
+      </table>
+    </div>
+    <div class="cmp-cta fade"><a class="btn btn-red" href="#shop" data-go><span data-i18n="ctaShop">Je veux mon papy</span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span class="price-from"><span data-i18n="from">dès</span> <b data-price="one">27,90 €</b></span></div>
+  </div>
+</section>
+
+<section class="sheet specs" id="specs">
+  <div class="wrap sec">
+    <span class="kicker fade" style="color:var(--yel)"><i></i><span data-i18n="k5">La cagoule</span></span>
+    <h2 class="h split" data-i18n="h2d">Drôle dehors. Sérieuse dedans.</h2>
+    <div class="spec-wrap">
+      <div class="callouts">
+        <div class="co fade"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8c3 2 5 2 8 0s5-2 8 0M4 13c3 2 5 2 8 0s5-2 8 0M4 18c3 2 5 2 8 0s5-2 8 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><div><b data-i18n="f1">Tissu stretch respirant</b><span data-i18n="f1p">Fin, extensible, il suit la forme de la tête sans serrer.</span></div></div>
+        <div class="co fade" style="--d:.1s"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14a8 8 0 0 1 16 0v2H4v-2Zm2 2v3h12v-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></span><div><b data-i18n="f2">Passe sous le casque</b><span data-i18n="f2p">Couche fine : elle se glisse sous un casque de ski ou de moto.</span></div></div>
+      </div>
+      <div class="trio" id="trio"><img src="img/trio.webp" alt="Les trois cagoules POPS côte à côte" width="801" height="807" loading="lazy"></div>
+      <div class="callouts">
+        <div class="co fade" style="--d:.15s"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4.4 0 7 3.4 7 7.6V16c0 1.6.6 3 1.6 5H3.4c1-2 1.6-3.4 1.6-5v-5.4C5 6.4 7.6 3 12 3Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><rect x="7.5" y="9" width="9" height="3.4" rx="1.7" fill="currentColor"/></svg></span><div><b data-i18n="f3">Tête, visage et cou</b><span data-i18n="f3p">Une seule pièce, du sommet du crâne jusqu'au col de la veste.</span></div></div>
+        <div class="co fade" style="--d:.25s"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10M12 4v16M7 20h10M4 9l3 3-3 3M20 9l-3 3 3 3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b data-i18n="f4">Taille unique adulte</b><span data-i18n="f4p">Pas de guide des tailles à lire. Elle s'adapte.</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sheet rev" id="reviews">
+  <div class="wrap sec">
+    <span class="kicker fade"><i></i><span data-i18n="k6">Avis</span></span>
+    <h2 class="h split" data-i18n="h2e">Les premiers avis arrivent.</h2>
+    <div class="rev-box fade" style="margin-top:40px">
+      <div><h3 data-i18n="revt">Sois le premier à noter ton papy.</h3><p style="margin-top:10px" data-i18n="revp">On vient d'ouvrir. Les avis des premiers membres du gang s'afficheront ici, vérifiés et sans retouche.</p></div>
+      <div><div class="stars" id="stars" role="group" aria-label="Note"></div><p class="ok" id="starMsg"></p></div>
+    </div>
+  </div>
+</section>
+<section class="sheet about" id="about">
+  <div class="wrap sec about-grid">
+    <div class="founder fade">
+      <div class="f-card"><span class="f-slit" aria-hidden="true"><i></i><i></i></span><p class="f-note" data-i18n="fnote">Photo et mot du fondateur à ajouter avant le lancement.</p></div>
+    </div>
+    <div>
+      <span class="kicker fade"><i></i><span data-i18n="kab">À propos</span></span>
+      <h2 class="h split" data-i18n="h2ab">Pourquoi POPS existe.</h2>
+      <p class="fade ab-p" data-i18n="abp1">Les cagoules de ski sont toutes noires, toutes pareilles, et personne ne les remarque. On a voulu l'inverse : un accessoire qui fait rire le télésiège entier, sans rien lâcher sur l'essentiel. Une vraie cagoule, chaude, fine, qui passe sous le casque.</p>
+      <p class="fade ab-p" data-i18n="abp2">Trois papys, une seule mission : que personne ne te regarde qu'une fois.</p>
+      <ul class="engage fade">
+        <li><b data-i18n="en1">Pas de faux avis.</b><span data-i18n="en1p">Les avis affichés viennent de vraies commandes.</span></li>
+        <li><b data-i18n="en2">Pas de faux compte à rebours.</b><span data-i18n="en2p">Si un stock est limité, c'est qu'il l'est vraiment.</span></li>
+        <li><b data-i18n="en3">30 jours pour changer d'avis.</b><span data-i18n="en3p">Écris-nous, on s'occupe du retour.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sheet faq" id="faq">
+  <div class="wrap sec faq-grid">
+    <div class="h-col"><span class="kicker fade"><i></i><span data-i18n="k7">Questions</span></span><h2 class="h split" data-i18n="h2f">Tu te demandes sûrement…</h2></div>
+    <div class="faq-list fade">
+      <details><summary><span data-i18n="q1">Quelle taille choisir ?</span><span class="pm" aria-hidden="true"></span></summary><p class="a" data-i18n="a1">Il n'y a qu'une taille, pensée pour les adultes. Le tissu stretch s'adapte à la plupart des têtes.</p></details>
+      <details><summary><span data-i18n="q2">Je peux mettre un casque et des lunettes par-dessus ?</span><span class="pm" aria-hidden="true"></span></summary><p class="a" data-i18n="a2">Oui. La cagoule est fine et la fente tombe devant les yeux, les lunettes se posent dessus. Vérifie quand même que ton équipement reste bien ajusté.</p></details>
+      <details><summary><span data-i18n="q3">On respire bien dedans ?</span><span class="pm" aria-hidden="true"></span></summary><p class="a" data-i18n="a3">Le tissu est respirant. C'est un accessoire fun pour le froid, pas un équipement de protection.</p></details>
+      <details><summary><span data-i18n="q4">Vous livrez où ?</span><span class="pm" aria-hidden="true"></span></summary><p class="a" data-i18n="a4">En France, en Belgique, en Suisse, au Canada et aux États-Unis. Le délai exact s'affiche avant le paiement.</p></details>
+      <details><summary><span data-i18n="q5">Et si ça ne me va pas ?</span><span class="pm" aria-hidden="true"></span></summary><p class="a" data-i18n="a5">Tu as 30 jours pour changer d'avis. Écris-nous et on s'occupe du retour.</p></details>
+      <details><summary><span data-i18n="q6">Comment je la lave ?</span><span class="pm" aria-hidden="true"></span></summary><p class="a" data-i18n="a6">À la main, à l'eau froide, et séchage à plat. Évite le sèche-linge pour garder l'impression intacte.</p></details>
+      <details><summary><span data-i18n="q7">C'est un bon cadeau ?</span><span class="pm" aria-hidden="true"></span></summary><p class="a" data-i18n="a7">C'est même pensé pour. Le gang complet est la formule la plus avantageuse si tu veux faire rire tout un groupe.</p></details>
+      <details><summary><span data-i18n="q8">Quels moyens de paiement ?</span><span class="pm" aria-hidden="true"></span></summary><p class="a" data-i18n="a8">Carte bancaire, PayPal et Apple Pay, sur une page de paiement sécurisée.</p></details>
+    </div>
+  </div>
+    <div class="wrap guar fade">
+      <div class="seal" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="ring2" d="M100 100m-72 0a72 72 0 1 1 144 0a72 72 0 1 1-144 0"/></defs><circle cx="100" cy="100" r="98" fill="#FFD60A"/><g class="ring"><text font-family="Unbounded" font-weight="900" font-size="15" fill="#161310"><textPath href="#ring2" id="sealText" textLength="452" lengthAdjust="spacing">SATISFAIT OU REMBOURSÉ · SATISFAIT OU REMBOURSÉ · </textPath></text></g><text x="100" y="112" text-anchor="middle" font-family="Unbounded" font-weight="900" font-size="44" fill="#161310">30</text><text x="100" y="134" text-anchor="middle" font-family="Unbounded" font-weight="700" font-size="14" fill="#161310" id="sealDays">JOURS</text></svg></div>
+      <div><h3 data-i18n="gt">Pas convaincu ? Renvoie-le.</h3><p data-i18n="gp">Tu as 30 jours après réception pour changer d'avis. Écris-nous, on t'envoie la marche à suivre et on te rembourse dès réception du colis.</p></div>
+      <a class="btn btn-red" href="#shop" data-go><span data-i18n="ctaShop">Je veux mon papy</span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+
+</section>
+
+<section class="faq" style="z-index:10;padding:0 max(2vw,10px) max(2vw,10px)">
+  <div class="join" id="join" style="margin-top:0;box-shadow:none">
+    <div class="wrap sec join-grid">
+      <div><span class="kicker fade"><i></i><span data-i18n="k8">Rejoins le gang</span></span><h2 class="h split" data-i18n="h2g">Des nouvelles têtes arrivent.</h2><p class="fade" style="margin-top:16px;font-size:18px;max-width:460px" data-i18n="joinp">Mamie, le tonton du mariage, le prof de gym… Inscris-toi pour les voir avant tout le monde.</p>
+        <form id="joinForm" class="fade" novalidate><label for="email" class="sr" data-i18n="email">Adresse e-mail</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="ton@email.com"><button class="btn btn-ink" type="submit" data-i18n="joinb">Je veux en être</button><label class="consent"><input type="checkbox" id="consent"><span data-i18n="consent">J'accepte de recevoir les nouveautés POPS par e-mail. Désinscription en un clic.</span></label></form>
+        <p class="ok" id="joinMsg" aria-live="polite"></p></div>
+      <div class="join-art fade" aria-hidden="true"><span style="--c:var(--yel);--r:-8deg"><img src="img/p-tony.webp" alt=""></span><span style="--c:var(--pink);--r:4deg"><img src="img/p-gus.webp" alt=""></span><span style="--c:var(--blue);--r:-3deg"><img src="img/p-max.webp" alt=""></span><span class="q" style="--c:var(--milk);--r:7deg">?</span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="footer">
+  <div class="wrap">
+    <div class="foot-logo" id="footLogo"><svg class="logo" viewBox="-10 102 3420 846" role="img" aria-label="POPS"><path class="L lg-l" style="--i:0" d="M497.0 150.0Q599.0 150.0 671.5 183.5Q744.0 217.0 782.0 278.5Q820.0 340.0 820.0 423.0Q820.0 506.0 782.0 567.5Q744.0 629.0 671.5 662.5Q599.0 696.0 497.0 696.0H180.0V495.0H480.0Q518.0 495.0 539.0 476.0Q560.0 457.0 560.0 423.0Q560.0 388.0 539.0 369.5Q518.0 351.0 480.0 351.0H202.0L318.0 235.0V900.0H60.0V150.0Z"/><g class="L" style="--i:1"><path class="lg-l" d="M1285.0 918.0Q1148.0 918.0 1045.5 869.0Q943.0 820.0 886.0 731.5Q829.0 643.0 829.0 525.0Q829.0 407.0 886.0 318.5Q943.0 230.0 1045.5 181.0Q1148.0 132.0 1285.0 132.0Q1422.0 132.0 1524.5 181.0Q1627.0 230.0 1684.0 318.5Q1741.0 407.0 1741.0 525.0Q1741.0 643.0 1684.0 731.5Q1627.0 820.0 1524.5 869.0Q1422.0 918.0 1285.0 918.0ZM1285.0 688.0Q1346.0 688.0 1390.0 668.5Q1434.0 649.0 1457.5 612.5Q1481.0 576.0 1481.0 525.0Q1481.0 474.0 1457.5 437.5Q1434.0 401.0 1390.0 381.5Q1346.0 362.0 1285.0 362.0Q1224.0 362.0 1180.0 381.5Q1136.0 401.0 1112.5 437.5Q1089.0 474.0 1089.0 525.0Q1089.0 576.0 1112.5 612.5Q1136.0 649.0 1180.0 668.5Q1224.0 688.0 1285.0 688.0Z"/><rect class="lg-l" x="1087.0" y="360.0" width="396.0" height="330.0"/><g class="slit"><g class="slit2"><rect class="lg-s" x="984.0" y="442.5" width="601.9" height="165.1" rx="82.5"/><g class="pupils"><circle class="lg-p" cx="1321.1" cy="525.0" r="44.6"/><circle class="lg-p" cx="1483.6" cy="525.0" r="44.6"/></g></g></g></g><path class="L lg-l" style="--i:2" d="M2230.0 150.0Q2332.0 150.0 2404.5 183.5Q2477.0 217.0 2515.0 278.5Q2553.0 340.0 2553.0 423.0Q2553.0 506.0 2515.0 567.5Q2477.0 629.0 2404.5 662.5Q2332.0 696.0 2230.0 696.0H1913.0V495.0H2213.0Q2251.0 495.0 2272.0 476.0Q2293.0 457.0 2293.0 423.0Q2293.0 388.0 2272.0 369.5Q2251.0 351.0 2213.0 351.0H1935.0L2051.0 235.0V900.0H1793.0V150.0Z"/><path class="L lg-l" style="--i:3" d="M2565.0 653.0H2827.0Q2831.0 675.0 2850.0 690.5Q2869.0 706.0 2902.0 714.5Q2935.0 723.0 2981.0 723.0Q3041.0 723.0 3074.5 711.0Q3108.0 699.0 3108.0 672.0Q3108.0 654.0 3089.0 641.5Q3070.0 629.0 3011.0 625.0L2887.0 617.0Q2718.0 606.0 2643.0 545.0Q2568.0 484.0 2568.0 384.0Q2568.0 300.0 2616.0 244.0Q2664.0 188.0 2750.5 160.0Q2837.0 132.0 2953.0 132.0Q3066.0 132.0 3153.5 163.5Q3241.0 195.0 3292.5 252.0Q3344.0 309.0 3349.0 385.0H3087.0Q3084.0 367.0 3067.5 354.0Q3051.0 341.0 3021.0 334.0Q2991.0 327.0 2948.0 327.0Q2893.0 327.0 2861.5 338.0Q2830.0 349.0 2830.0 374.0Q2830.0 391.0 2848.5 403.0Q2867.0 415.0 2920.0 419.0L3060.0 428.0Q3170.0 435.0 3238.0 460.5Q3306.0 486.0 3337.5 531.0Q3369.0 576.0 3369.0 642.0Q3369.0 725.0 3320.0 787.0Q3271.0 849.0 3182.5 883.5Q3094.0 918.0 2976.0 918.0Q2854.0 918.0 2762.0 885.0Q2670.0 852.0 2618.5 792.0Q2567.0 732.0 2565.0 653.0Z"/></svg></div>
+    <div class="foot-cols">
+      <div><h4 data-i18n="fc1">Boutique</h4><a href="#shop" data-go data-face="tony">Toothless Tony</a><a href="#shop" data-go data-face="gus">Grumpy Gus</a><a href="#shop" data-go data-face="max">Mustache Max</a><a href="#shop" data-go data-pack="3" data-i18n="fc1d">Le gang complet</a></div>
+      <div><h4 data-i18n="fc2">Aide</h4><a href="#faq" data-go data-i18n="fc2a">FAQ</a><a href="#faq" data-go data-i18n="fc2b">Livraison</a><a href="#faq" data-go data-i18n="fc2c">Retours</a><a href="#join" data-go data-i18n="fc2d">Contact</a></div>
+      <div><h4 data-i18n="fc3">Le club</h4><a href="#how" data-go data-i18n="fc3a">Mode d'emploi</a><a href="#uses" data-go data-i18n="fc3b">Partout où il fait froid</a><a href="#reviews" data-go data-i18n="fc3c">Avis</a><a href="#about" data-go data-i18n="fc3d">À propos</a></div>
+      <div><h4 data-i18n="fc4">Suivre</h4><a href="https://www.tiktok.com/" rel="noopener">TikTok</a><a href="https://www.instagram.com/" rel="noopener">Instagram</a></div>
+    </div>
+    <div class="legal-links"><a href="#footer" data-i18n="lg1">Mentions légales</a><a href="#footer" data-i18n="lg2">CGV</a><a href="#footer" data-i18n="lg3">Confidentialité</a><a href="#footer" data-i18n="lg4">Cookies</a></div>
+    <div class="legal"><span data-i18n="legal">© 2026 POPS. Accessoire fantaisie, pas un équipement de protection.</span><span class="pay" aria-label="Moyens de paiement"><span>Visa</span><span>Mastercard</span><span>PayPal</span><span>Apple Pay</span></span></div>
+  </div>
+</footer>
+
+<div class="sbar" id="sbar"><img id="sbarImg" src="img/p-tony.webp" alt=""><div><b data-i18n="ptitle">La cagoule POPS</b><span id="sbarP">27,90 €</span></div><button class="btn btn-red" type="button" id="sbarBtn" data-i18n="sbarB">Ajouter</button></div>
+<div class="veil" id="veil"></div>
+<aside class="cart" id="cart" aria-label="Panier" aria-hidden="true">
+  <header><h2 data-i18n="cart">Ton panier</h2><button class="close" type="button" id="closeCart" aria-label="Fermer le panier">×</button></header>
+  <div class="lines" id="lines"></div>
+  <div class="sum">
+    <div class="r"><span data-i18n="sub">Sous-total</span><span id="sub">0</span></div>
+    <div class="r" style="color:#C42A1D"><span data-i18n="disc">Remise gang</span><span id="disc">0</span></div>
+    <div class="r big"><span>Total</span><span id="tot">0</span></div>
+    <p class="note2" id="cartNote"></p>
+    <button class="btn btn-red" type="button" id="checkout" data-i18n="checkout">Commander</button>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const T={
+fr:{eyebrow:"Cagoule de ski imprimée · 3 têtes au choix",nav0:"Boutique",as1:"Livraison suivie",as2:"30 jours pour changer d'avis",as3:"Paiement sécurisé",kshop:"La boutique",ptitle:"La cagoule POPS",psub:"Cagoule de ski imprimée tête de papy · taille unique adulte",be1:"Tout le télésiège se retourne",be2:"Chaude et respirante, toute la journée",be3:"Passe sous le casque et les lunettes",be4:"Le cadeau dont on parle encore à Pâques",optQty:"Ta formule",optFace:"Ta tête",hint1:"· choisis-en 1",hint2:"· choisis-en 2",hint3:"· les 3 sont inclus",pk1:"1 papy",pk1s:"Pour commencer",pk2:"Le duo",pk2s:"Un pour toi, un pour ton binôme",pk3:"Le gang complet",pk3s:"Tony, Gus et Max",best:"Meilleure offre",atc:"Ajouter au panier",eta:"Commandé aujourd'hui, chez toi entre le {a} et le {b} (estimation)",tr1:"Retour gratuit 30 jours",tr2:"Paiement sécurisé",tr3:"Livraison suivie",ac1:"Détails du produit",ac1p:"Cagoule intégrale en tissu stretch fin, imprimée tout autour. Une seule pièce qui couvre la tête, le visage et le cou, avec une fente horizontale pour les yeux. Taille unique adulte.",ac2:"Livraison et retours",ac2p:"Livraison suivie en France, Belgique, Suisse, au Canada et aux États-Unis. Le délai exact s'affiche avant le paiement. Tu as 30 jours pour changer d'avis.",ac3:"Entretien",ac3p:"Lavage à la main à l'eau froide, séchage à plat, loin d'une source de chaleur pour garder l'impression intacte.",kprob:"Le problème",h2p:"Une cagoule noire, personne ne la regarde.",pa1:"Sur le télésiège, tout le monde a la même tête.",pa2:"Les photos de groupe se ressemblent toutes.",pa3:"Le cadeau de Noël finit au fond d'un tiroir.",probp:"POPS règle les trois. Fais glisser pour voir la différence.",ctaShop:"Je veux mon papy",before:"Avant",after:"Avec POPS",kcmp:"Comparatif",h2cmp:"POPS contre le reste du rayon.",cmpp:"Une vraie cagoule de ski d'un côté, un vrai gag de l'autre. POPS est la seule à faire les deux.",cmpA:"Cagoule noire",cmpB:"Masque de déguisement",c1:"Fait rire tout le monde",c2:"Passe sous le casque",c3:"Chaude et respirante",c4:"Couvre tête, visage et cou",c5:"Trois personnages au choix",c6:"Se porte toute la journée",from:"dès",kab:"À propos",h2ab:"Pourquoi POPS existe.",abp1:"Les cagoules de ski sont toutes noires, toutes pareilles, et personne ne les remarque. On a voulu l'inverse : un accessoire qui fait rire le télésiège entier, sans rien lâcher sur l'essentiel. Une vraie cagoule, chaude, fine, qui passe sous le casque.",abp2:"Trois papys, une seule mission : que personne ne te regarde qu'une fois.",en1:"Pas de faux avis.",en1p:"Les avis affichés viennent de vraies commandes.",en2:"Pas de faux compte à rebours.",en2p:"Si un stock est limité, c'est qu'il l'est vraiment.",en3:"30 jours pour changer d'avis.",en3p:"Écris-nous, on s'occupe du retour.",fnote:"Photo et mot du fondateur à ajouter avant le lancement.",q6:"Comment je la lave ?",a6:"À la main, à l'eau froide, et séchage à plat. Évite le sèche-linge pour garder l'impression intacte.",q7:"C'est un bon cadeau ?",a7:"C'est même pensé pour. Le gang complet est la formule la plus avantageuse si tu veux faire rire tout un groupe.",q8:"Quels moyens de paiement ?",a8:"Carte bancaire, PayPal et Apple Pay, sur une page de paiement sécurisée.",gt:"Pas convaincu ? Renvoie-la.",gp:"Tu as 30 jours après réception pour changer d'avis. Écris-nous, on t'envoie la marche à suivre et on te rembourse dès réception du colis.",seal:"SATISFAIT OU REMBOURSÉ · SATISFAIT OU REMBOURSÉ · ",sealDays:"JOURS",consent:"J'accepte de recevoir les nouveautés POPS par e-mail. Désinscription en un clic.",joinConsent:"Coche la case pour recevoir nos e-mails.",fc3d:"À propos",lg1:"Mentions légales",lg2:"CGV",lg3:"Confidentialité",lg4:"Cookies",sbarB:"Ajouter",skip:"Passer",nav1:"Le gang",nav2:"Mode d'emploi",nav3:"FAQ",nav4:"Terrains",h1:"Ils vont se retourner.",lede:"La cagoule de ski imprimée tête de papy. Chaude, respirante, elle passe sous le casque — et personne ne regarde qu'une fois.",cta1:"Choisir mon papy",cta2:"Mode d'emploi",capH:"Trois têtes. Zéro discrétion.",capP:"Toothless Tony, Grumpy Gus et Mustache Max. Même cagoule, même taille, trois caractères bien trempés.",capB:"Rencontrer le gang",k0:"Le concept",
+mani:"Une vraie cagoule de ski @tony avec la tête de ton grand-père imprimée dessus. @gus Chaude, respirante, elle passe sous le casque. @max Et sur les pistes, personne ne regarde qu'une fois.",
+chips:["Imprimé tout autour","Taille unique adulte","Tête, visage et cou"],
+k2:"Le gang",h2b:"Choisis ton papy.",gangp:"Trois têtes, trois caractères. Même cagoule, même taille, même effet garanti au premier virage.",
+t1:"Signe particulier",t2:"Humeur",t3:"Spot préféré",add:"Ajouter au panier",added:"Ajouté ✓",
+k1:"Mode d'emploi",h2a:"Trois secondes pour l'enfiler.",s1n:"Étape un",s1t:"Enfile ton papy",s1p:"Elle se met comme une cagoule normale. La fente tombe pile devant les yeux.",s2n:"Étape deux",s2t:"Sors comme si de rien n'était",s2p:"Casque, lunettes, file d'attente. Reste très sérieux, c'est important.",s3n:"Étape trois",s3t:"Compte les doubles regards",s3p:"Le perchman, ta mère, le moniteur. Personne ne regarde qu'une fois.",
+k4:"Partout où il fait froid",h2c:"Pas que pour le ski.",usesp:"Télésiège, ponton, chantier, feu rouge. Partout où il fait froid, il y a quelqu'un à faire se retourner.",u1:"Ski",u1t:"Le télésiège.",u1p:"Il n'a jamais été aussi silencieux.",u2:"Pêche",u2t:"Le ponton.",u2p:"Les poissons ne se retournent pas. Les voisins de barque, si.",u3:"Chantier",u3t:"La pause café.",u3p:"Le chef demande qui est le nouveau. Depuis trois jours.",u4:"Moto",u4t:"Le feu rouge.",u4p:"Visière levée, tout le monde voit tout.",endt:"Et toi, c'est où ?",endp:"Envoie-nous ta photo, les meilleures finissent ici.",endb:"Choisir mon papy",
+k3:"À plusieurs, c'est mieux",h3b:"Prends le gang entier.",bundp:"La photo de groupe est plus drôle à trois. Le prix aussi.",b1:"1 papy",b1s:"Pour commencer doucement",b2:"2 papys",b2t:"−11 %",b2s:"Un pour toi, un pour ton binôme",b3:"Le gang complet",b3t:"−22 %",b3s:"Tony, Gus et Max. La photo de groupe parfaite.",bgo:"Ajouter",pnote:"Prix de lancement indicatifs.",
+k5:"La cagoule",h2d:"Drôle dehors. Sérieuse dedans.",f1:"Tissu stretch respirant",f1p:"Fin, extensible, il suit la forme de la tête sans serrer.",f2:"Passe sous le casque",f2p:"Couche fine : elle se glisse sous un casque de ski ou de moto.",f3:"Tête, visage et cou",f3p:"Une seule pièce, du sommet du crâne jusqu'au col de la veste.",f4:"Taille unique adulte",f4p:"Pas de guide des tailles à lire. Elle s'adapte.",
+k6:"Avis",h2e:"Les premiers avis arrivent.",revt:"Sois le premier à noter ton papy.",revp:"On vient d'ouvrir. Les avis des premiers membres du gang s'afficheront ici, vérifiés et sans retouche.",starMsg:"Merci ! Ton avis complet se laisse après la livraison.",
+k7:"Questions",h2f:"Tu te demandes sûrement…",q1:"Quelle taille choisir ?",a1:"Il n'y a qu'une taille, pensée pour les adultes. Le tissu stretch s'adapte à la plupart des têtes.",q2:"Je peux mettre un casque et des lunettes par-dessus ?",a2:"Oui. La cagoule est fine et la fente tombe devant les yeux, les lunettes se posent dessus. Vérifie quand même que ton équipement reste bien ajusté.",q3:"On respire bien dedans ?",a3:"Le tissu est respirant. C'est un accessoire fun pour le froid, pas un équipement de protection.",q4:"Vous livrez où ?",a4:"En France, en Belgique, en Suisse, au Canada et aux États-Unis. Le délai exact s'affiche avant le paiement.",q5:"Et si ça ne me va pas ?",a5:"Tu as 30 jours pour changer d'avis. Écris-nous et on s'occupe du retour.",
+k8:"Rejoins le gang",h2g:"Des nouvelles têtes arrivent.",joinp:"Mamie, le tonton du mariage, le prof de gym… Inscris-toi pour les voir avant tout le monde.",email:"Adresse e-mail",joinb:"Je veux en être",joinOk:"Bienvenue dans le gang. On t'écrit dès qu'une nouvelle tête sort.",joinBad:"Il manque une adresse e-mail valide.",
+fc1:"Boutique",fc1d:"Le gang complet",fc2:"Aide",fc2a:"FAQ",fc2b:"Livraison",fc2c:"Retours",fc2d:"Contact",fc3:"Le club",fc3a:"Mode d'emploi",fc3b:"Partout où il fait froid",fc3c:"Avis",fc4:"Suivre",legal:"© 2026 POPS. Accessoire fantaisie, pas un équipement de protection.",
+cart:"Ton panier",sub:"Sous-total",disc:"Remise gang",checkout:"Commander",empty:"Ton panier est vide. Aucun papy en vue.",note2:"Ajoute un 2e papy : −11 % sur la paire.",note3:"Ajoute le 3e : le gang complet passe à −22 %.",noteOk:"Remise gang appliquée.",soon:"Paiement en cours de branchement — ouverture très bientôt.",toast:"ajouté au panier",badge:"REGARDE DEUX FOIS · LOOK TWICE · "},
+en:{eyebrow:"Printed ski balaclava · 3 faces to choose from",nav0:"Shop",as1:"Tracked shipping",as2:"30 days to change your mind",as3:"Secure checkout",kshop:"The shop",ptitle:"The POPS mask",psub:"Printed grandpa-face ski balaclava · one size for adults",be1:"The whole chairlift looks twice",be2:"Warm and breathable, all day long",be3:"Fits under your helmet and goggles",be4:"The gift they'll still talk about at Easter",optQty:"Your bundle",optFace:"Your face",hint1:"· pick 1",hint2:"· pick 2",hint3:"· all 3 included",pk1:"1 grandpa",pk1s:"Ease into it",pk2:"The duo",pk2s:"One for you, one for your buddy",pk3:"The whole gang",pk3s:"Tony, Gus and Max",best:"Best value",atc:"Add to cart",eta:"Order today, at your door between {a} and {b} (estimate)",tr1:"Free 30-day returns",tr2:"Secure checkout",tr3:"Tracked shipping",ac1:"Product details",ac1p:"Full balaclava in thin stretch fabric, printed all over. One piece covering head, face and neck, with a horizontal eye slit. One size for adults.",ac2:"Shipping and returns",ac2p:"Tracked shipping to France, Belgium, Switzerland, Canada and the United States. Exact delivery time shows before checkout. You have 30 days to change your mind.",ac3:"Care",ac3p:"Hand wash in cold water, dry flat, away from heat to keep the print sharp.",kprob:"The problem",h2p:"A black balaclava? Nobody looks.",pa1:"On the chairlift, everyone has the same face.",pa2:"Every group photo looks the same.",pa3:"The Christmas gift ends up in a drawer.",probp:"POPS fixes all three. Drag to see the difference.",ctaShop:"I want my grandpa",before:"Before",after:"With POPS",kcmp:"Comparison",h2cmp:"POPS vs. the rest of the aisle.",cmpp:"A real ski balaclava on one side, a real gag on the other. POPS is the only one that does both.",cmpA:"Black balaclava",cmpB:"Costume mask",c1:"Makes everyone laugh",c2:"Fits under a helmet",c3:"Warm and breathable",c4:"Covers head, face and neck",c5:"Three characters to choose from",c6:"Wearable all day",from:"from",kab:"About",h2ab:"Why POPS exists.",abp1:"Ski balaclavas are all black, all the same, and nobody notices them. We wanted the opposite: an accessory that cracks up the whole chairlift without giving up on the basics. A real balaclava, warm, thin, that fits under your helmet.",abp2:"Three grandpas, one mission: nobody looks at you just once.",en1:"No fake reviews.",en1p:"Reviews shown come from real orders.",en2:"No fake countdowns.",en2p:"If stock is limited, it really is.",en3:"30 days to change your mind.",en3p:"Write to us, we handle the return.",fnote:"Founder photo and note to add before launch.",q6:"How do I wash it?",a6:"By hand, in cold water, and dry flat. Skip the dryer to keep the print sharp.",q7:"Is it a good gift?",a7:"It's made for it. The whole gang is the best value if you want to crack up a whole group.",q8:"Which payment methods?",a8:"Card, PayPal and Apple Pay, on a secure checkout page.",gt:"Not convinced? Send it back.",gp:"You have 30 days after delivery to change your mind. Write to us, we'll send the steps and refund you once the parcel is back.",seal:"MONEY-BACK GUARANTEE · MONEY-BACK GUARANTEE · ",sealDays:"DAYS",consent:"I agree to receive POPS news by email. Unsubscribe in one click.",joinConsent:"Tick the box to get our emails.",fc3d:"About",lg1:"Legal notice",lg2:"Terms of sale",lg3:"Privacy",lg4:"Cookies",sbarB:"Add",skip:"Skip",nav1:"The gang",nav2:"How to",nav3:"FAQ",nav4:"Spots",h1:"They'll look twice.",lede:"The printed grandpa-face ski mask. Warm, breathable, fits under your helmet — and nobody looks just once.",cta1:"Pick my grandpa",cta2:"How to wear it",capH:"Three faces. Zero subtlety.",capP:"Toothless Tony, Grumpy Gus and Mustache Max. Same mask, same size, three strong personalities.",capB:"Meet the gang",k0:"The idea",
+mani:"A real ski balaclava @tony with your grandpa's face printed on it. @gus Warm, breathable, it fits under your helmet. @max And on the slopes, nobody looks just once.",
+chips:["All-over print","One size for adults","Head, face and neck"],
+k2:"The gang",h2b:"Pick your grandpa.",gangp:"Three faces, three personalities. Same mask, same size, same effect on the very first turn.",
+t1:"Distinguishing mark",t2:"Mood",t3:"Favorite spot",add:"Add to cart",added:"Added ✓",
+k1:"How to",h2a:"Three seconds to put on.",s1n:"Step one",s1t:"Pull on your grandpa",s1p:"Goes on like any balaclava. The slit lands right in front of your eyes.",s2n:"Step two",s2t:"Head out like nothing's off",s2p:"Helmet, goggles, lift line. Stay very serious, it matters.",s3n:"Step three",s3t:"Count the double-takes",s3p:"The lift guy, your mom, the instructor. Nobody looks just once.",
+k4:"Anywhere it's cold",h2c:"Not just for skiing.",usesp:"Chairlift, dock, job site, red light. Wherever it's cold, there's someone to turn heads.",u1:"Ski",u1t:"The chairlift.",u1p:"It's never been this quiet.",u2:"Fishing",u2t:"The dock.",u2p:"The fish don't look twice. The guys on the next boat do.",u3:"Job site",u3t:"The coffee break.",u3p:"The foreman keeps asking who the new guy is. For three days now.",u4:"Riding",u4t:"The red light.",u4p:"Visor up, everybody sees everything.",endt:"Where's yours?",endp:"Send us your photo, the best ones end up here.",endb:"Pick my grandpa",
+k3:"Better together",h3b:"Get the whole gang.",bundp:"The group photo is funnier with three. So is the price.",b1:"1 grandpa",b1s:"Ease into it",b2:"2 grandpas",b2t:"−11%",b2s:"One for you, one for your buddy",b3:"The whole gang",b3t:"−22%",b3s:"Tony, Gus and Max. The perfect group photo.",bgo:"Add",pnote:"Indicative launch prices.",
+k5:"The mask",h2d:"Funny outside. Serious inside.",f1:"Breathable stretch fabric",f1p:"Thin and stretchy, it follows your head without squeezing.",f2:"Fits under a helmet",f2p:"A thin layer that slides under a ski or motorcycle helmet.",f3:"Head, face and neck",f3p:"One piece, from the top of your head to your jacket collar.",f4:"One size for adults",f4p:"No size chart to read. It adapts.",
+k6:"Reviews",h2e:"First reviews are on their way.",revt:"Be the first to rate your grandpa.",revp:"We just opened. Reviews from the first members of the gang will show up here, verified and untouched.",starMsg:"Thanks! You can leave your full review after delivery.",
+k7:"Questions",h2f:"You're probably wondering…",q1:"What size should I get?",a1:"There's one size, made for adults. The stretch fabric fits most heads.",q2:"Can I wear a helmet and goggles over it?",a2:"Yes. The mask is thin and the slit sits in front of your eyes, so goggles go right on top. Still check your gear fits securely.",q3:"Can I breathe in it?",a3:"The fabric is breathable. It's a fun cold-weather accessory, not protective equipment.",q4:"Where do you ship?",a4:"France, Belgium, Switzerland, Canada and the United States. Exact delivery time shows before checkout.",q5:"What if it doesn't work for me?",a5:"You have 30 days to change your mind. Write to us and we'll handle the return.",
+k8:"Join the gang",h2g:"New faces are coming.",joinp:"Grandma, the uncle from the wedding, the gym teacher… Sign up to see them first.",email:"Email address",joinb:"Count me in",joinOk:"Welcome to the gang. We'll write as soon as a new face drops.",joinBad:"Please enter a valid email address.",
+fc1:"Shop",fc1d:"The whole gang",fc2:"Help",fc2a:"FAQ",fc2b:"Shipping",fc2c:"Returns",fc2d:"Contact",fc3:"The club",fc3a:"How to",fc3b:"Anywhere it's cold",fc3c:"Reviews",fc4:"Follow",legal:"© 2026 POPS. Novelty accessory, not protective equipment.",
+cart:"Your cart",sub:"Subtotal",disc:"Gang discount",checkout:"Checkout",empty:"Your cart is empty. No grandpa in sight.",note2:"Add a 2nd grandpa: −11% on the pair.",note3:"Add the 3rd: the whole gang gets −22%.",noteOk:"Gang discount applied.",soon:"Checkout is being connected — opening very soon.",toast:"added to cart",badge:"LOOK TWICE · LOOK TWICE · LOOK TWICE · "}
+};
+const P=[
+ {id:"tony",name:"Toothless Tony",img:"img/p-tony.webp",bg:"#FED400",n:{fr:"N°01 · le souriant",en:"No.01 · the smiler"},d:{fr:"Il sourit tout le temps. Personne ne sait pourquoi. Il manque des dents, jamais de bonne humeur.",en:"Smiles all the time. Nobody knows why. Missing teeth, never missing the mood."},tr:{fr:["Quatre dents, cent pour cent de sourire","Excellente, tout le temps","Le télésiège"],en:["Four teeth, one hundred percent smile","Great, all the time","The chairlift"]}},
+ {id:"gus",name:"Grumpy Gus",img:"img/p-gus.webp",bg:"#FC8BCA",n:{fr:"N°02 · le ronchon",en:"No.02 · the grump"},d:{fr:"Râle depuis 1946. Contre la neige, contre le froid, contre toi. Surtout contre toi.",en:"Complaining since 1946. About the snow, the cold, and you. Mostly you."},tr:{fr:["La clope au bec (imprimée, rassure-toi)","Mauvaise, depuis 1946","La file d'attente"],en:["The cigarette (printed, relax)","Bad, since 1946","The lift line"]}},
+ {id:"max",name:"Mustache Max",img:"img/p-max.webp",bg:"#FA2323",n:{fr:"N°03 · le classique",en:"No.03 · the classic"},d:{fr:"Ancien moniteur de ski. Il te le rappellera. Moustache entretenue depuis 1971.",en:"Former ski instructor. He'll remind you. Mustache maintained since 1971."},tr:{fr:["Moustache entretenue depuis 1971","Nostalgique","Le bar de la station"],en:["Mustache maintained since 1971","Nostalgic","The après-ski bar"]}}
+];
+const PR={fr:{one:27.9,two:49.9,three:59.9,cur:"EUR",loc:"fr-FR"},en:{one:29.9,two:52.9,three:64.9,cur:"USD",loc:"en-US"}};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fine=matchMedia("(pointer:fine)").matches;
+const hasG=!!(window.gsap&&window.ScrollTrigger);
+let lang="fr";
+const nav=(navigator.language||"fr").toLowerCase();
+try{const s=localStorage.getItem("pops-lang");lang=s||(nav.startsWith("fr")?"fr":"en")}catch(e){lang=nav.startsWith("fr")?"fr":"en"}
+const money=v=>new Intl.NumberFormat(PR[lang].loc,{style:"currency",currency:PR[lang].cur}).format(v);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- builders ---------- */
+function split(el){
+  const txt=el.textContent;el.innerHTML="";
+  txt.split(" ").forEach((w,i)=>{const o=document.createElement("span");o.className="sw";const s=document.createElement("span");s.textContent=w;s.style.setProperty("--i",i);o.append(s);el.append(o,document.createTextNode(" "))});
+}
+function buildStack(){
+  const L=T[lang];
+  $("#stack").innerHTML=P.map((p,k)=>`<article class="pcard" style="--bg:${p.bg};--k:${k}" data-id="${p.id}">
+    <div class="pic"><span class="num">0${k+1}</span><img src="${p.img}" alt="${esc(p.name)} — cagoule POPS sur buste" loading="lazy" width="1000" height="1000"></div>
+    <div class="pbody">
+      <div class="ptop"><span>${esc(p.n[lang])}</span><span class="price">${money(PR[lang].one)}</span></div>
+      <h3>${esc(p.name)}</h3>
+      <p class="desc">${esc(p.d[lang])}</p>
+      <dl class="traits"><div><dt>${esc(L.t1)}</dt><dd>${esc(p.tr[lang][0])}</dd></div><div><dt>${esc(L.t2)}</dt><dd>${esc(p.tr[lang][1])}</dd></div><div><dt>${esc(L.t3)}</dt><dd>${esc(p.tr[lang][2])}</dd></div></dl>
+      <button class="btn btn-ink add" type="button" data-add="${p.id}"><span class="lbl">${esc(L.add)}</span></button>
+    </div><span class="dim"></span></article>`).join("");
+  $$("[data-add]").forEach(btn=>btn.addEventListener("click",()=>addItem(btn.dataset.add,1,btn)));
+}
+function applyLang(){
+  document.documentElement.lang=lang;
+  $$("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(T[lang][k]!=null)el.textContent=T[lang][k]});
+  $$("[data-price]").forEach(el=>el.textContent=money(PR[lang][el.dataset.price]));
+  $$(".lang button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===lang)));
+  $("#badgeText").textContent=T[lang].badge;
+  $("#email").placeholder=lang==="fr"?"ton@email.com":"you@email.com";
+  buildStack();renderShop();renderCart();renderStars();$("#sealText").textContent=T[lang].seal;$("#sealDays").textContent=T[lang].sealDays;
+}
+$$(".lang button").forEach(b=>b.addEventListener("click",()=>{if(lang===b.dataset.lang)return;lang=b.dataset.lang;try{localStorage.setItem("pops-lang",lang)}catch(e){}applyLang()}));
+
+/* ---------- anchors ---------- */
+function goTo(sel){const t=$(sel);if(!t)return;t.scrollIntoView({behavior:reduce?"auto":"smooth"})}
+document.addEventListener("click",e=>{const a=e.target.closest("a[data-go]");if(!a)return;const h=a.getAttribute("href");if(h&&h.startsWith("#")){e.preventDefault();goTo(h)}});
+const top=$("#top");
+
+
+function setupStackFx(){}
+/* uses arrows */
+const rx=$("#railx");
+$("#prevU").addEventListener("click",()=>rx.scrollBy({left:-rx.clientWidth*.8,behavior:"smooth"}));
+$("#nextU").addEventListener("click",()=>rx.scrollBy({left:rx.clientWidth*.8,behavior:"smooth"}));
+
+/* ---------- cart ---------- */
+const cart={};
+const cartEl=$("#cart"),veil=$("#veil");
+function openCart(){cartEl.classList.add("on");veil.classList.add("on");cartEl.setAttribute("aria-hidden","false");$("#closeCart").focus()}
+function closeCart(){cartEl.classList.remove("on");veil.classList.remove("on");cartEl.setAttribute("aria-hidden","true");$("#openCart").focus()}
+$("#openCart").addEventListener("click",openCart);$("#closeCart").addEventListener("click",closeCart);veil.addEventListener("click",closeCart);
+addEventListener("keydown",e=>{if(e.key==="Escape"&&cartEl.classList.contains("on"))closeCart()});
+function totals(){const n=Object.values(cart).reduce((a,b)=>a+b,0),p=PR[lang];const sub=n*p.one,tri=Math.floor(n/3),rest=n%3;const total=tri*p.three+(rest===2?p.two:rest*p.one);return{n,sub,disc:sub-total,total}}
+function renderCart(){
+  const L=T[lang],lines=$("#lines");lines.innerHTML="";
+  const ids=Object.keys(cart).filter(k=>cart[k]>0);
+  if(!ids.length){const p=document.createElement("p");p.className="empty";p.textContent=L.empty;lines.append(p)}
+  ids.forEach(id=>{const pr=P.find(x=>x.id===id);
+    const row=document.createElement("div");row.className="line";
+    row.innerHTML=`<div class="th" style="background:${pr.bg}"><img src="${pr.img}" alt=""></div><div><b>${esc(pr.name)}</b><div>${money(PR[lang].one)}</div></div><div class="qty"><button type="button" aria-label="−1 ${esc(pr.name)}">−</button><span style="min-width:16px;text-align:center;font-weight:800">${cart[id]}</span><button type="button" aria-label="+1 ${esc(pr.name)}">+</button></div>`;
+    const [m,pl]=row.querySelectorAll("button");m.addEventListener("click",()=>{cart[id]--;update()});pl.addEventListener("click",()=>{cart[id]++;update()});
+    lines.append(row)});
+  const t=totals();
+  $("#sub").textContent=money(t.sub);$("#disc").textContent=t.disc>0?"−"+money(t.disc):money(0);$("#tot").textContent=money(t.total);$("#count").textContent=t.n;
+  $("#cartNote").textContent=t.n===1?L.note2:t.n===2?L.note3:t.disc>0?L.noteOk:"";
+}
+function update(){const c=$("#count");c.classList.remove("bump");void c.offsetWidth;c.classList.add("bump");renderCart()}
+let toastT;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),2200)}
+function fly(from,img,done){
+  if(reduce){done();return}
+  const a=from.getBoundingClientRect(),b=$("#openCart").getBoundingClientRect();
+  const d=document.createElement("div");d.className="fly";d.innerHTML=`<img src="${img}" alt="">`;d.style.left=(a.left+a.width/2-30)+"px";d.style.top=(a.top+a.height/2-30)+"px";document.body.append(d);
+  const dx=b.left+b.width/2-(a.left+a.width/2),dy=b.top+b.height/2-(a.top+a.height/2);
+  d.animate([{transform:"translate(0,0) scale(.4)"},{transform:`translate(${dx*.5}px,${dy-180}px) scale(1.2)`,offset:.5},{transform:`translate(${dx}px,${dy}px) scale(.3)`}],{duration:800,easing:"cubic-bezier(.5,0,.3,1)"}).onfinish=()=>{d.remove();done()};
+}
+function addItem(id,n,btn){
+  cart[id]=(cart[id]||0)+n;const pr=P.find(x=>x.id===id);
+  if(btn&&btn.classList.contains("add")){btn.classList.add("done");btn.querySelector(".lbl").textContent=T[lang].added;setTimeout(()=>{btn.classList.remove("done");btn.querySelector(".lbl").textContent=T[lang].add},1600)}
+  fly(btn,pr.img,()=>{update();toast(pr.name+" "+T[lang].toast)});
+}
+
+/* ---------- product page ---------- */
+const shop={pack:1,sel:["tony"],view:"img/p-tony.webp"};
+const GAL=[{src:"img/p-tony.webp",c:"#FED400",face:"tony"},{src:"img/p-gus.webp",c:"#FC8BCA",face:"gus"},{src:"img/p-max.webp",c:"#FA2323",face:"max"},{src:"img/ski.webp"},{src:"img/peche.webp"},{src:"img/chantier.webp"},{src:"img/moto.webp"}];
+const packPrice=n=>n===1?PR[lang].one:n===2?PR[lang].two:PR[lang].three;
+function setView(src,bg){if(shop.view===src)return;shop.view=src;const im=$("#galImg");im.classList.add("swap");setTimeout(()=>{im.src=src;im.onload=()=>im.classList.remove("swap");if(im.complete)im.classList.remove("swap")},reduce?0:220);$("#galMain").style.background=bg||"var(--ink)";$$("#thumbs button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.src===src)))}
+function fmtDate(d){return d.toLocaleDateString(PR[lang].loc,{day:"numeric",month:"long"})}
+function addBiz(n){const d=new Date();let k=0;while(k<n){d.setDate(d.getDate()+1);const w=d.getDay();if(w!==0&&w!==6)k++}return d}
+function renderShop(){
+  const L=T[lang],n=shop.pack;
+  $("#thumbs").innerHTML=GAL.map((g,i)=>`<button type="button" data-src="${g.src}" style="--c:${g.c||"#ddd"}" aria-pressed="${g.src===shop.view}" aria-label="${i+1}/${GAL.length}"><img src="${g.src}" alt="" loading="lazy"></button>`).join("");
+  $$("#thumbs button").forEach(b=>b.addEventListener("click",()=>{const g=GAL.find(x=>x.src===b.dataset.src);setView(g.src,g.c)}));
+  const packs=[[1,L.pk1,L.pk1s,""],[2,L.pk2,L.pk2s,""],[3,L.pk3,L.pk3s,L.best]];
+  $("#packs").innerHTML=packs.map(([k,t,st,tag])=>{const full=k*PR[lang].one,p=packPrice(k),off=Math.round((1-p/full)*100);return `<button type="button" class="pack" role="radio" aria-checked="${k===n}" data-pack="${k}">${tag?`<span class="tg">${esc(tag)}</span>`:""}<span class="dot"></span><span><b>${esc(t)}</b><small>${esc(st)}${off?` · −${off} %`:""}</small></span><span class="pp">${k>1?`<s>${money(full)}</s>`:""}${money(p)}</span></button>`}).join("");
+  $$("#packs .pack").forEach(b=>b.addEventListener("click",()=>setPack(+b.dataset.pack)));
+  $("#pick").innerHTML=P.map(p=>{const c=shop.sel.filter(x=>x===p.id).length;return `<button type="button" data-face="${p.id}" aria-pressed="${c>0}" ${n===3?"disabled":""}><span class="f" style="--c:${p.bg}"><img src="${p.img}" alt=""></span>${esc(p.name)}<span class="n">${n===2&&c?shop.sel.indexOf(p.id)+1:""}</span></button>`}).join("");
+  $$("#pick button").forEach(b=>b.addEventListener("click",()=>pickFace(b.dataset.face)));
+  $("#faceHint").textContent=L["hint"+n];
+  const full=n*PR[lang].one,p=packPrice(n);
+  $("#pNow").textContent=money(p);$("#pWas").textContent=n>1?money(full):"";$("#pSave").textContent=n>1?(lang==="fr"?"Tu économises ":"You save ")+money(full-p):"";
+  $("#atcLbl").textContent=L.atc+" · "+money(p);
+  $("#eta").textContent=L.eta.replace("{a}",fmtDate(addBiz(5))).replace("{b}",fmtDate(addBiz(9)));
+  $("#sbarP").textContent=money(p);$("#sbarImg").src=P.find(x=>x.id===shop.sel[shop.sel.length-1]).img;
+}
+function setPack(n){shop.pack=n;if(n===3)shop.sel=["tony","gus","max"];else if(n===2){shop.sel=[...new Set(shop.sel)].slice(-2);if(shop.sel.length<2)shop.sel=[shop.sel[0],P.map(p=>p.id).find(id=>id!==shop.sel[0])]}else shop.sel=[shop.sel[shop.sel.length-1]];renderShop()}
+function pickFace(id){const n=shop.pack;if(n===3)return;if(n===1)shop.sel=[id];else if(!shop.sel.includes(id))shop.sel=[shop.sel[shop.sel.length-1],id];const p=P.find(x=>x.id===id);setView(p.img,p.bg);renderShop()}
+function addShop(from){shop.sel.forEach(id=>cart[id]=(cart[id]||0)+1);const pr=P.find(x=>x.id===shop.sel[0]);fly(from,pr.img,()=>{update();openCart()})}
+$("#atc").addEventListener("click",e=>addShop(e.currentTarget));
+$("#sbarBtn").addEventListener("click",e=>addShop(e.currentTarget));
+document.addEventListener("click",e=>{const a=e.target.closest("a[data-face],a[data-pack]");if(!a)return;if(a.dataset.pack)setPack(+a.dataset.pack);if(a.dataset.face){setPack(1);pickFace(a.dataset.face)}});
+/* sticky bar: visible once the main button has scrolled away, hidden near the shop and the footer */
+const sbar=$("#sbar");let atcSeen=true,shopIn=true,footIn=false;
+const sbIO=new IntersectionObserver(es=>{for(const e of es){if(e.target.id==="atc")atcSeen=e.isIntersecting||e.boundingClientRect.top>0;if(e.target.id==="shop")shopIn=e.isIntersecting;if(e.target.id==="footer")footIn=e.isIntersecting}sbar.classList.toggle("on",!atcSeen&&!shopIn&&!footIn)});
+["#atc","#shop","#footer"].forEach(q=>sbIO.observe($(q)));
+/* before / after */
+const ba=$("#ba"),baR=$("#baR");
+function setBA(v){ba.style.setProperty("--x",v+"%")}
+baR.addEventListener("input",()=>setBA(baR.value));
+
+$("#checkout").addEventListener("click",()=>toast(T[lang].soon));
+
+/* ---------- stars, join ---------- */
+let rated=0;
+function renderStars(){const s=$("#stars");s.innerHTML="";for(let i=1;i<=5;i++){const b=document.createElement("button");b.type="button";b.setAttribute("aria-label",i+"/5");if(i<=rated)b.classList.add("on");b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9L12 2.8Z"/></svg>';b.addEventListener("click",()=>{rated=i;renderStars();$("#starMsg").textContent=T[lang].starMsg});s.append(b)}}
+$("#joinForm").addEventListener("submit",e=>{e.preventDefault();const v=$("#email").value.trim();const ok=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);const c=$("#consent").checked;$("#joinMsg").textContent=!ok?T[lang].joinBad:!c?T[lang].joinConsent:T[lang].joinOk;if(ok&&c){$("#email").value="";$("#consent").checked=false}});
+
+applyLang();
+}
+</script>
+</body>
+</html>
